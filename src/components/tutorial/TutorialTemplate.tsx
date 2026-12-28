@@ -45,7 +45,7 @@ export function TutorialTemplate({ tutorial, href, previous, next }: TutorialTem
     <DocsLayout primaryNavLinks={primaryNavLinks} footerColumns={footerColumns} headings={headings}>
       <Breadcrumb
         items={[
-          { label: "Dokumentasi", href: "/" },
+          { label: "Beranda", href: "/" },
           { label: "Tutorial", href: "/tutorials" },
           { label: tutorial.title, href },
         ]}

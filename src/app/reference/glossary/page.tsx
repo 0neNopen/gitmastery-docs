@@ -26,7 +26,7 @@ export default function GlossaryPage() {
     <DocsLayout primaryNavLinks={primaryNavLinks} footerColumns={footerColumns} headings={headings}>
       <Breadcrumb
         items={[
-          { label: "Dokumentasi", href: "/" },
+          { label: "Beranda", href: "/" },
           { label: "Referensi", href: "/reference" },
           { label: "Glosarium", href: "/reference/glossary" },
         ]}

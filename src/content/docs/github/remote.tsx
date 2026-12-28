@@ -5,6 +5,8 @@ export const remote: LessonContent = {
   title: "Menghubungkan Project Lokal dengan GitHub",
   seoTitle: "Menghubungkan Repository Lokal ke GitHub",
   description: "Sambungkan repositori di komputer lokal ke repositori online yang telah kamu buat di GitHub.",
+  level: "Menengah",
+  stage: 3,
   objectives: [
     "Memahami keterkaitan antara repositori lokal dan repositori GitHub",
     "Mampu menyambungkan keduanya menggunakan satu baris perintah",

@@ -4,6 +4,8 @@ export const installation: LessonContent = {
   title: "Instalasi Git",
   seoTitle: "Cara Install Git di Windows, macOS, dan Linux",
   description: "Panduan praktis memasang Git di Windows, macOS, dan Linux beserta cara verifikasinya.",
+  level: "Pemula",
+  stage: 1,
   objectives: [
     "Mampu menginstal Git sesuai sistem operasi yang digunakan",
     "Mengetahui cara memverifikasi keberhasilan instalasi Git",
@@ -18,7 +20,7 @@ export const installation: LessonContent = {
         <strong>Windows:</strong> Unduh file instalasi resmi dari <code>git-scm.com</code> lalu jalankan.
         Kamu bisa memilih opsi default dengan menekan &ldquo;Next&rdquo; hingga selesai. Setelah itu, buka
         aplikasi <strong>Git Bash</strong> yang otomatis terpasang. Git Bash menyediakan antarmuka terminal
-        berbasis Unix yang sangat nyaman untuk menjalankan seluruh perintah di buku ini.
+        berbasis Unix yang sangat nyaman untuk menjalankan seluruh perintah di panduan ini.
       </p>
       <p>
         <strong>macOS:</strong> Cara termudah adalah melalui Homebrew dengan perintah{" "}
@@ -51,7 +53,7 @@ export const installation: LessonContent = {
   ),
   tips: (
     <p>
-      Untuk pengguna Windows, disarankan selalu menggunakan <strong>Git Bash</strong> agar kompatibel
+      Kalau kamu memakai Windows, gunakan <strong>Git Bash</strong> agar kompatibel
       dengan sintaks perintah yang dicontohkan di panduan ini.
     </p>
   ),

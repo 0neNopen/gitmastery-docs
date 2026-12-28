@@ -2,32 +2,27 @@ import type { Metadata } from "next";
 
 import { DocsLayout } from "@/components/layouts/DocsLayout";
 import { Breadcrumb } from "@/components/docs/Breadcrumb";
-import { CopyCommandButton } from "@/components/docs/CopyCommandButton";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/Table";
+import { CommandDirectory } from "@/components/reference/CommandDirectory";
 import { primaryNavLinks, footerColumns } from "@/config/navigation";
 import { buildPageMetadata } from "@/lib/seo/build-page-metadata";
-import { cheatSheetSections } from "@/content/reference/cheat-sheet";
+import { commandCatalog, commandCategories } from "@/content/reference/commands-catalog";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Git Cheat Sheet - Referensi Perintah Git",
+  title: "Direktori Perintah Git & GitHub CLI (gh)",
   description:
-    "Daftar lengkap perintah Git yang paling sering dipakai: setup, operasi harian, branch, remote, dan undo. Cocok untuk referensi cepat.",
+    "Katalog lengkap perintah Git dan GitHub CLI (gh) lengkap dengan filter alat, level, kategori, peringatan risiko, dan tombol salin.",
   path: "/reference/cheat-sheet",
 });
 
 export default function CheatSheetPage() {
-  const headings = cheatSheetSections.map((section) => ({
-    id: section.slug,
-    text: section.title,
+  const headings = commandCategories.map((category) => ({
+    id: category.slug,
+    text: category.title,
     level: 2 as const,
   }));
+
+  const gitCount = commandCatalog.filter((c) => c.tool === "git").length;
+  const ghCount = commandCatalog.filter((c) => c.tool === "gh").length;
 
   return (
     <DocsLayout
@@ -38,55 +33,21 @@ export default function CheatSheetPage() {
     >
       <Breadcrumb
         items={[
-          { label: "Dokumentasi", href: "/" },
+          { label: "Beranda", href: "/" },
           { label: "Referensi", href: "/reference" },
-          { label: "Cheat Sheet", href: "/reference/cheat-sheet" },
+          { label: "Direktori Perintah", href: "/reference/cheat-sheet" },
         ]}
       />
 
-      <h1>Git Cheat Sheet</h1>
+      <h1>Direktori Perintah Git &amp; GitHub CLI</h1>
       <p className="lead text-lg text-foreground-muted">
-        Daftar lengkap perintah Git yang paling sering dipakai. Klik tombol salin di setiap baris
-        atau bookmark halaman ini untuk referensi cepat.
+        Katalog terpadu berisi <strong className="tabular-nums">{gitCount} perintah Git</strong> dan{" "}
+        <strong className="tabular-nums">{ghCount} perintah gh</strong>. Gunakan filter di bawah
+        untuk menyaring berdasarkan alat, level belajar, atau kategori, lalu salin perintah dalam
+        satu klik.
       </p>
 
-      {cheatSheetSections.map((section) => (
-        <section
-          key={section.slug}
-          id={section.slug}
-          aria-labelledby={`heading-${section.slug}`}
-          className="mt-12 scroll-mt-24"
-        >
-          <h2 id={`heading-${section.slug}`}>{section.title}</h2>
-          <p className="text-foreground-muted">{section.intro}</p>
-          <div className="mt-4">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Perintah</TableHead>
-                  <TableHead>Fungsi</TableHead>
-                  <TableHead className="w-24 text-right">
-                    <span className="sr-only">Salin perintah</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {section.rows.map((row) => (
-                  <TableRow key={row.command}>
-                    <TableCell className="font-mono text-sm font-medium text-primary lg:whitespace-nowrap">
-                      {row.command}
-                    </TableCell>
-                    <TableCell className="text-foreground-muted">{row.description}</TableCell>
-                    <TableCell className="text-right">
-                      <CopyCommandButton command={row.command} />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        </section>
-      ))}
+      <CommandDirectory categories={commandCategories} commands={commandCatalog} />
     </DocsLayout>
   );
 }

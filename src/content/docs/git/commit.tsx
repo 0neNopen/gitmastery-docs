@@ -5,6 +5,8 @@ export const commit: LessonContent = {
   title: "Menyimpan Perubahan dengan Commit",
   seoTitle: "Git Commit - Panduan Git untuk Pemula",
   description: "Simpan perubahanmu menjadi satu titik riwayat permanen yang dapat dibuka kembali kapan saja.",
+  level: "Pemula",
+  stage: 1,
   objectives: [
     "Memahami konsep commit dengan analogi save point game",
     "Mampu menyimpan perubahan melalui git add dan git commit",

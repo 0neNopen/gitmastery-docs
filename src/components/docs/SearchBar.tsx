@@ -28,7 +28,7 @@ const CATEGORY_ORDER: SearchCategory[] = ["Lesson", "Command", "GitHub", "Case S
 /** Display label per category — kept separate from the internal type values so those can stay stable English identifiers. */
 const CATEGORY_LABEL: Record<SearchCategory, string> = {
   Lesson: "Materi & Referensi",
-  Command: "Perintah Git",
+  Command: "Perintah Git & gh",
   GitHub: "Materi GitHub",
   "Case Study": "Troubleshooting",
   FAQ: "FAQ",
@@ -44,7 +44,7 @@ const CATEGORY_COLOR: Record<SearchCategory, string> = {
   Glossary: "bg-accent-red",
 };
 
-const QUICK_SUGGESTIONS = ["git commit", "merge conflict", "pull request", "cheat sheet", "roadmap"];
+const QUICK_SUGGESTIONS = ["git rebase", "gh pr create", "merge conflict", "git stash", "github actions"];
 
 function groupByCategory(results: SearchDocument[]): [SearchCategory, SearchDocument[]][] {
   return CATEGORY_ORDER.map(
@@ -193,11 +193,11 @@ export function SearchBar({ onQuery, placeholder = "Cari dokumentasi..." }: Sear
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="hidden w-full max-w-xs items-center gap-2 rounded-md border border-foreground/10 bg-surface-low px-3 py-2 text-sm text-foreground-muted transition-colors hover:border-foreground/20 sm:flex"
+        className="hidden w-full max-w-xs items-center gap-2 rounded-md border border-border bg-surface-low px-3 py-2 text-sm text-foreground-muted transition-colors hover:border-foreground/20 sm:flex"
       >
         <Search className="h-4 w-4 shrink-0" aria-hidden />
         <span className="flex-1 text-left">{placeholder}</span>
-        <kbd className="rounded border border-foreground/10 px-1.5 py-0.5 font-mono text-xs whitespace-nowrap">
+        <kbd className="rounded border border-border px-1.5 py-0.5 font-mono text-xs whitespace-nowrap">
           {shortcutHint}
         </kbd>
       </button>
@@ -224,10 +224,10 @@ export function SearchBar({ onQuery, placeholder = "Cari dokumentasi..." }: Sear
               role="dialog"
               aria-modal="true"
               aria-label="Cari dokumentasi"
-              className="w-full max-w-lg overflow-hidden rounded-md border border-foreground/10 bg-surface-low shadow-2xl"
+              className="w-full max-w-lg overflow-hidden rounded-md border border-border bg-surface-low shadow-lg"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="flex items-center gap-2 border-b border-foreground/10 px-4 py-3">
+              <div className="flex items-center gap-2 border-b border-border px-4 py-3">
                 <Search className="h-4 w-4 shrink-0 text-foreground-muted" aria-hidden />
                 <input
                   ref={inputRef}
@@ -266,7 +266,7 @@ export function SearchBar({ onQuery, placeholder = "Cari dokumentasi..." }: Sear
                           setQuery(suggestion);
                           inputRef.current?.focus();
                         }}
-                        className="rounded-md border border-foreground/10 bg-surface px-2.5 py-1 text-xs text-foreground-muted transition-colors hover:border-primary/40 hover:text-foreground"
+                        className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs text-foreground-muted transition-colors hover:border-primary/40 hover:text-foreground"
                       >
                         {suggestion}
                       </button>
@@ -337,25 +337,40 @@ export function SearchBar({ onQuery, placeholder = "Cari dokumentasi..." }: Sear
               )}
 
               {isSettled && orderedResults.length === 0 && (
-                <p className="p-4 text-center text-sm text-foreground-muted" role="status">
-                  Tidak ada hasil untuk &ldquo;{trimmedQuery}&rdquo;
-                </p>
+                <div className="p-6 text-center text-sm" role="status">
+                  <p className="font-medium text-foreground">
+                    Belum tersedia hasil untuk &ldquo;{trimmedQuery}&rdquo;
+                  </p>
+                  <p className="mt-1.5 text-xs text-foreground-muted">
+                    Coba kata kunci yang lebih singkat atau telusuri daftar lengkap perintah.
+                  </p>
+                  <a
+                    href="/reference/cheat-sheet"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateTo("/reference/cheat-sheet");
+                    }}
+                    className="mt-3 inline-flex rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-primary hover:border-primary/50"
+                  >
+                    Buka Direktori Perintah
+                  </a>
+                </div>
               )}
 
-              <div className="hidden items-center justify-between border-t border-foreground/10 px-4 py-2 text-[11px] text-foreground-muted sm:flex">
+              <div className="hidden items-center justify-between border-t border-border px-4 py-2 text-[11px] text-foreground-muted sm:flex">
                 <div className="flex items-center gap-3">
                   <span>
-                    <kbd className="rounded border border-foreground/10 px-1 py-0.5 font-mono">↑</kbd>{" "}
-                    <kbd className="rounded border border-foreground/10 px-1 py-0.5 font-mono">↓</kbd>{" "}
+                    <kbd className="rounded border border-border px-1 py-0.5 font-mono">↑</kbd>{" "}
+                    <kbd className="rounded border border-border px-1 py-0.5 font-mono">↓</kbd>{" "}
                     navigasi
                   </span>
                   <span>
-                    <kbd className="rounded border border-foreground/10 px-1 py-0.5 font-mono">↵</kbd>{" "}
+                    <kbd className="rounded border border-border px-1 py-0.5 font-mono">↵</kbd>{" "}
                     buka
                   </span>
                 </div>
                 <span>
-                  <kbd className="rounded border border-foreground/10 px-1 py-0.5 font-mono">Esc</kbd>{" "}
+                  <kbd className="rounded border border-border px-1 py-0.5 font-mono">Esc</kbd>{" "}
                   tutup
                 </span>
               </div>

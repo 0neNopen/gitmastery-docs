@@ -4,6 +4,8 @@ export const account: LessonContent = {
   title: "Membuat Akun GitHub",
   seoTitle: "Cara Membuat Akun GitHub Gratis",
   description: "Panduan cepat membuat akun GitHub gratis untuk mulai mencadangkan dan membagikan repositori proyek secara online.",
+  level: "Pemula",
+  stage: 3,
   objectives: ["Membuat akun GitHub yang siap digunakan", "Mampu masuk ke dashboard GitHub"],
   explanation: (
     <>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { docsRegistry } from "@/content/docs";
+import { commandCategories } from "@/content/reference/commands-catalog";
 import { faqRegistry } from "@/content/reference/faq";
 import { glossaryEntries } from "@/content/reference/glossary";
 import { searchIndex } from "@/content/search";
@@ -24,6 +25,9 @@ function getValidHrefs(): Set<string> {
       valid.add(`/docs/${category}/${slug}`);
     }
   }
+  for (const cat of commandCategories) {
+    valid.add(`/reference/cheat-sheet#${cat.slug}`);
+  }
   for (const slug of Object.keys(tutorials)) {
     valid.add(`/tutorials/${slug}`);
   }
@@ -46,22 +50,22 @@ describe("searchIndex integrity", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("points every entry at a real, registered route or glossary anchor", () => {
+  it("points every entry at a real, registered route or anchor", () => {
     const validHrefs = getValidHrefs();
     const broken = searchIndex.filter((doc) => !validHrefs.has(doc.href));
     expect(broken).toEqual([]);
   });
 
-  it("does not contain misleading phantom entries (e.g. GitHub Actions, Branch Protection)", () => {
-    const ids = new Set(searchIndex.map((doc) => doc.id));
-    expect(ids.has("github-actions")).toBe(false);
-    expect(ids.has("github-branch-protection")).toBe(false);
-    expect(ids.has("github-conflict-resolution")).toBe(false);
-    expect(searchDocs("ci/cd")).toEqual([]);
-    expect(searchDocs("protection")).toEqual([]);
+  it("finds real Stage 1-4 lessons and exact Git & gh commands", () => {
+    expect(searchDocs("git rebase").some((d) => d.href === "/docs/git/rebase")).toBe(true);
+    expect(searchDocs("gh pr create").some((d) => d.href === "/reference/cheat-sheet#gh-issue-pr")).toBe(true);
+    expect(searchDocs("github actions").some((d) => d.href === "/docs/github/github-actions")).toBe(true);
+    expect(searchDocs("branch protection").some((d) => d.href === "/docs/github/branch-protection")).toBe(true);
+    expect(searchDocs("git reflog").some((d) => d.href === "/docs/git/reflog")).toBe(true);
+    expect(searchDocs("git tidak-pernah-ada")).toEqual([]);
   });
 
-  it("finds standalone high-value pages (cheat sheet, roadmap, glosarium) and Indonesian FAQs", () => {
+  it("finds standalone pages and Indonesian FAQs", () => {
     expect(searchDocs("cheat sheet").some((d) => d.href === "/reference/cheat-sheet")).toBe(true);
     expect(searchDocs("roadmap").some((d) => d.href === "/curriculum")).toBe(true);
     expect(searchDocs("glosarium").some((d) => d.href === "/reference/glossary")).toBe(true);

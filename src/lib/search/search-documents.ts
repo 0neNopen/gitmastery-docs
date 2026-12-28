@@ -1,54 +1,86 @@
 import type { SearchDocument } from "@/types/search";
 
-/**
- * Scores how well a single field matches a single query term.
- * Exact match ranks highest, then prefix match, then substring —
- * cheap string operations only, no regex backtracking risk.
- */
+function normalize(value: string): string {
+  return value.toLowerCase().replace(/\s+/g, " ").trim();
+}
+
 function scoreField(fieldValue: string, term: string): number {
-  const value = fieldValue.toLowerCase();
+  const value = normalize(fieldValue);
+  if (!value) return 0;
   if (value === term) return 100;
   if (value.startsWith(term)) return 80;
-  if (value.includes(term)) return 50;
+  const words = value.split(/[^a-z0-9_./-]+/).filter(Boolean);
+  if (words.includes(term)) return 70;
+  if (words.some((w) => w.startsWith(term))) return 55;
+  if (value.includes(term)) return 35;
   return 0;
 }
 
 /**
  * Ranks the corpus against a query and returns the top matches.
  *
- * Deliberately simple and dependency-free: the entire corpus is a few
- * dozen documents held in memory, so a fuzzy-matching library
- * (Fuse.js, MiniSearch, etc.) would add bundle weight without adding
- * real relevance — plain substring/prefix scoring over an in-memory
- * array is both fast (no network round-trip, no index build step at
- * request time) and easy to reason about.
- *
- * Multi-word queries are split into terms; each document's score is
- * the sum, across terms, of that term's best match across the title
- * (weighted highest), keywords, and description (weighted lowest) —
- * so "git commit" scores the git-commit page highly even though no
- * single field contains that exact phrase.
+ * Key accuracy rules:
+ * 1. Every query term must match somewhere in the document's title,
+ *    keywords, or description. This stops "git rebase" or "gh pr create"
+ *    from matching unrelated pages just because they contain "git" or "create".
+ * 2. Exact full-phrase matches on title or command keywords receive a
+ *    strong boost so looking up an exact command always surfaces it first.
  */
 export function searchDocuments(
   query: string,
   documents: SearchDocument[],
-  limit = 8
+  limit = 10
 ): SearchDocument[] {
-  const trimmed = query.trim().toLowerCase();
+  const trimmed = normalize(query);
   if (!trimmed) return [];
 
-  const terms = trimmed.split(/\s+/);
+  const terms = trimmed.split(/\s+/).filter(Boolean);
 
   return documents
     .map((doc) => {
-      const score = terms.reduce((total, term) => {
-        const titleScore = scoreField(doc.title, term) * 2;
-        const keywordScore = Math.max(0, ...(doc.keywords ?? []).map((k) => scoreField(k, term)));
-        const descriptionScore = scoreField(doc.description, term) * 0.5;
-        return total + Math.max(titleScore, keywordScore, descriptionScore);
-      }, 0);
+      const titleNorm = normalize(doc.title);
+      const descNorm = normalize(doc.description);
+      const keywordsNorm = (doc.keywords ?? []).map(normalize);
 
-      return { doc, score };
+      let termSum = 0;
+      let matchedAllTerms = true;
+
+      for (const term of terms) {
+        const titleScore = scoreField(titleNorm, term) * 2.2;
+        const keywordScore =
+          keywordsNorm.length > 0
+            ? Math.max(...keywordsNorm.map((k) => scoreField(k, term))) * 1.6
+            : 0;
+        const descriptionScore = scoreField(descNorm, term) * 0.5;
+        const best = Math.max(titleScore, keywordScore, descriptionScore);
+
+        if (best === 0) {
+          matchedAllTerms = false;
+          break;
+        }
+        termSum += best;
+      }
+
+      if (!matchedAllTerms) {
+        return { doc, score: 0 };
+      }
+
+      let phraseBoost = 0;
+      if (titleNorm === trimmed) phraseBoost += 500;
+      else if (titleNorm.startsWith(trimmed)) phraseBoost += 250;
+      else if (titleNorm.includes(trimmed)) phraseBoost += 140;
+
+      if (keywordsNorm.includes(trimmed)) phraseBoost += 420;
+      else if (keywordsNorm.some((k) => k.startsWith(trimmed))) phraseBoost += 220;
+      else if (keywordsNorm.some((k) => k.includes(trimmed))) phraseBoost += 120;
+
+      if (descNorm.includes(trimmed)) phraseBoost += 30;
+
+      // Slight preference for dedicated lessons/commands over glossary entries on ties
+      const categoryTiebreak =
+        doc.category === "Command" ? 12 : doc.category === "GitHub" ? 10 : doc.category === "Lesson" ? 8 : 0;
+
+      return { doc, score: termSum + phraseBoost + categoryTiebreak };
     })
     .filter((result) => result.score > 0)
     .sort((a, b) => b.score - a.score)

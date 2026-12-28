@@ -4,6 +4,8 @@ export const configuration: LessonContent = {
   title: "Konfigurasi Git",
   seoTitle: "Konfigurasi Git - Setting Nama dan Email",
   description: "Kenalkan identitasmu ke Git agar setiap riwayat perubahan tercatat dengan jelas.",
+  level: "Pemula",
+  stage: 1,
   objectives: [
     "Memahami alasan Git memerlukan nama dan email kamu",
     "Mampu mengatur identitas Git dengan benar",

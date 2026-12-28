@@ -1,32 +1,24 @@
 import type { ReactNode } from "react";
-import { Sparkles } from "lucide-react";
-
-import { Card } from "@/components/ui/Card";
+import { ClipboardCheck } from "lucide-react";
 
 export interface ExerciseBlockProps {
   children: ReactNode;
+  /** Optional eyebrow label. Leave unset when already nested under a section heading. */
+  label?: string;
 }
 
-/**
- * The self-practice "Challenge" box shown at the end of every lesson.
- * One component instead of every page hand-styling its own exercise
- * callout, as the original export did with slightly different padding
- * and border colors each time.
- */
-export function ExerciseBlock({ children }: ExerciseBlockProps) {
+export function ExerciseBlock({ children, label }: ExerciseBlockProps) {
   return (
-    <Card className="not-prose rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/[0.08] via-primary/[0.03] to-transparent dark:from-primary/[0.14] dark:via-primary/[0.04] dark:to-transparent p-5 sm:p-6 shadow-md shadow-primary/5">
-      <div className="mb-3.5 flex items-center gap-2.5">
-        <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-primary/30 bg-primary/15 text-primary shadow-sm">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden />
+    <div className="not-prose rounded-lg border border-border bg-surface-low p-4 sm:p-5">
+      {label && (
+        <div className="mb-3 flex items-center gap-2">
+          <ClipboardCheck className="h-4 w-4 text-primary" aria-hidden />
+          <span className="label-eyebrow text-primary">{label}</span>
         </div>
-        <span className="label-eyebrow font-bold text-primary tracking-wider text-xs">
-          Tantangan Praktik
-        </span>
-      </div>
-      <div className="text-sm sm:text-base leading-relaxed text-foreground/90 font-normal [&_p]:my-0 [&_code]:rounded-md [&_code]:bg-surface dark:[&_code]:bg-surface-high [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_code]:font-semibold [&_code]:text-foreground [&_code]:border [&_code]:border-border/70 [&_code]:shadow-sm [&_strong]:font-semibold [&_strong]:text-foreground">
+      )}
+      <div className="text-sm leading-relaxed text-foreground/90 sm:text-base [&_p+p]:mt-2.5 [&_p]:my-0 [&_ul]:mt-2.5 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&_ol]:mt-2.5 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_code]:rounded [&_code]:border [&_code]:border-border [&_code]:bg-surface-high [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em] [&_code]:font-medium [&_code]:text-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2">
         {children}
       </div>
-    </Card>
+    </div>
   );
 }

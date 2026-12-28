@@ -5,6 +5,8 @@ export const remote: LessonContent = {
   title: "Git Remote Dasar",
   seoTitle: "Git Remote - Menghubungkan Repository ke Server",
   description: "Mengenal konsep remote repository sebagai jembatan sinkronisasi antara komputer lokal dan internet.",
+  level: "Menengah",
+  stage: 2,
   objectives: [
     "Memahami pengertian dan fungsi remote repository",
     "Mengetahui relasi antara repositori lokal dan repositori online",

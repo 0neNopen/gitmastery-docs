@@ -28,10 +28,10 @@ export function SidebarLink({ label, href, locked }: NavLink) {
       href={href}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "relative block rounded-lg px-3 py-1.5 text-sm transition-all duration-150",
+        "relative block rounded-md px-3 py-1.5 text-sm transition-colors duration-150",
         isActive
-          ? "bg-primary/10 font-semibold text-primary shadow-sm shadow-primary/5"
-          : "text-foreground-muted hover:bg-foreground/5 hover:text-foreground"
+          ? "bg-primary/10 font-semibold text-primary"
+          : "text-foreground-muted hover:bg-surface-high/70 hover:text-foreground"
       )}
     >
       {label}

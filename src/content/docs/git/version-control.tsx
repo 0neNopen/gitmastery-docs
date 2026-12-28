@@ -4,6 +4,8 @@ export const versionControl: LessonContent = {
   title: "Apa Itu Version Control?",
   seoTitle: "Version Control Adalah? - Konsep Dasar Git",
   description: "Memahami konsep dasar Version Control dan mengapa developer modern selalu menggunakannya.",
+  level: "Pemula",
+  stage: 1,
   objectives: [
     "Paham pengertian version control tanpa istilah rumit",
     "Mengerti alasan utama developer membutuhkan version control",

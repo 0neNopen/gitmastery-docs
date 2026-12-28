@@ -4,6 +4,8 @@ export const status: LessonContent = {
   title: "Melihat Status Project",
   seoTitle: "Git Status - Cek Perubahan File di Git",
   description: "Perintah utama yang paling sering digunakan untuk mengecek status dan perubahan file proyek.",
+  level: "Pemula",
+  stage: 1,
   objectives: [
     "Memahami fungsi dasar dan output git status",
     "Bisa membaca status file yang belum tercatat (untracked)",

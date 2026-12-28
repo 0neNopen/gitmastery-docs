@@ -1,69 +1,182 @@
 import type { RoadmapStep } from "@/types/roadmap";
 
-/**
- * The linear roadmap requested: Pengenalan → Instalasi → Dasar Git →
- * Branch → Merge → Remote Repository → GitHub → Kolaborasi → Studi
- * Kasus. Hrefs follow the same `/docs/[category]/[slug]` and
- * `/getting-started/[slug]` routing conventions already used elsewhere
- * on the site (some of these lessons aren't written yet — see
- * PROJECT_REVIEW.md — but the links are future-proof: the moment a
- * matching lesson is registered in `content/docs`, these start
- * resolving with no change needed here).
- */
 export const roadmapSteps: RoadmapStep[] = [
+  // Tahap 1: Fondasi
   {
     id: "pengenalan",
-    title: "Pengenalan",
-    description: "Pahami apa itu Git dan mengapa version control penting sebelum mulai coding.",
+    title: "Pengenalan Git & Version Control",
+    description: "Pahami apa itu Git dan kenapa riwayat versi jauh lebih rapi daripada duplikasi folder manual.",
     href: "/docs/git/introduction",
+    stage: 1,
+    stageLabel: "Tahap 1: Fondasi",
+    level: "Pemula",
   },
   {
     id: "instalasi",
-    title: "Instalasi",
-    description: "Install Git di sistem operasi Anda dan verifikasi instalasinya lewat terminal.",
+    title: "Instalasi Git",
+    description: "Pasang Git di sistem operasi kamu dan pastikan perintah git --version berjalan di terminal.",
     href: "/docs/git/installation",
+    stage: 1,
+    stageLabel: "Tahap 1: Fondasi",
+    level: "Pemula",
   },
   {
-    id: "dasar-git",
-    title: "Dasar Git",
-    description: "Pelajari init, staging, dan commit sebagai fondasi utama setiap workflow Git.",
+    id: "konfigurasi",
+    title: "Konfigurasi Identitas Git",
+    description: "Atur user.name, user.email, dan nama branch bawaan main sebelum kamu membuat commit pertama.",
+    href: "/docs/git/configuration",
+    stage: 1,
+    stageLabel: "Tahap 1: Fondasi",
+    level: "Pemula",
+  },
+  {
+    id: "dasar-lokal",
+    title: "Init, Add, Status, Commit & .gitignore",
+    description: "Pelajari siklus kerja dasar lokal dari inisialisasi folder, staging, commit, sampai mengabaikan file sensitif.",
     href: "/docs/git/init",
-  },
-  {
-    id: "branch",
-    title: "Branch",
-    description: "Kembangkan fitur secara terpisah tanpa mengganggu kode di branch utama.",
-    href: "/docs/git/branch",
-  },
-  {
-    id: "merge",
-    title: "Merge",
-    description: "Gabungkan riwayat dari branch yang berbeda menjadi satu garis waktu.",
-    href: "/docs/git/merge",
-  },
-  {
-    id: "remote-repository",
-    title: "Remote Repository",
-    description: "Hubungkan repository lokal Anda dengan server remote seperti GitHub.",
-    href: "/docs/git/remote",
-  },
-  {
-    id: "github",
-    title: "GitHub",
-    description: "Kenali GitHub sebagai platform hosting dan kolaborasi berbasis Git.",
-    href: "/docs/github/introduction",
-  },
-  {
-    id: "kolaborasi",
-    title: "Kolaborasi",
-    description: "Pelajari alur kerja Pull Request dan code review dalam tim.",
-    href: "/docs/github/pull-request",
+    stage: 1,
+    stageLabel: "Tahap 1: Fondasi",
+    level: "Pemula",
   },
   {
     id: "studi-kasus",
-    title: "Studi Kasus",
-    description:
-      "Terapkan seluruh alur dari nol dalam satu proyek nyata: init, commit, hubungkan remote, hingga push ke GitHub.",
+    title: "Studi Kasus: Project Pertamaku",
+    description: "Terapkan seluruh fondasi dalam satu proyek nyata dari nol sampai tampil di GitHub.",
     href: "/tutorials/project-pertamaku",
+    stage: 1,
+    stageLabel: "Tahap 1: Fondasi",
+    level: "Pemula",
+  },
+
+  // Tahap 2: Harian & Cabang
+  {
+    id: "log-diff",
+    title: "Riwayat & Perbedaan Kode (log & diff)",
+    description: "Telusuri sejarah commit dan periksa perubahan baris kode sebelum maupun sesudah masuk staging area.",
+    href: "/docs/git/diff",
+    stage: 2,
+    stageLabel: "Tahap 2: Harian & Cabang",
+    level: "Pemula",
+  },
+  {
+    id: "restore-stash",
+    title: "Membatalkan & Menyimpan Sementara (restore & stash)",
+    description: "Batalkan perubahan yang keliru dengan aman dan simpan pekerjaan sementara tanpa membuat commit setengah jadi.",
+    href: "/docs/git/restore",
+    stage: 2,
+    stageLabel: "Tahap 2: Harian & Cabang",
+    level: "Menengah",
+  },
+  {
+    id: "branch-merge",
+    title: "Branch, Merge & Konflik",
+    description: "Bekerja di cabang terpisah, pahami fast-forward vs three-way merge, dan selesaikan konflik dengan tenang.",
+    href: "/docs/git/branch",
+    stage: 2,
+    stageLabel: "Tahap 2: Harian & Cabang",
+    level: "Menengah",
+  },
+  {
+    id: "remote-fetch",
+    title: "Remote Repository & git fetch",
+    description: "Hubungkan repo lokal kamu ke server remote dan bedakan fetch yang aman dengan pull yang langsung menggabungkan.",
+    href: "/docs/git/remote",
+    stage: 2,
+    stageLabel: "Tahap 2: Harian & Cabang",
+    level: "Menengah",
+  },
+  {
+    id: "autentikasi",
+    title: "Autentikasi SSH & Personal Access Token",
+    description: "Siapkan akses push dan pull ke GitHub yang aman memakai SSH key atau Personal Access Token (PAT).",
+    href: "/docs/github/authentication",
+    stage: 2,
+    stageLabel: "Tahap 2: Harian & Cabang",
+    level: "Menengah",
+  },
+
+  // Tahap 3: Kolaborasi GitHub
+  {
+    id: "github-dasar",
+    title: "GitHub Dasar, Repo, Push, Pull & Clone",
+    description: "Kenali cara membuat repo di GitHub dan menyinkronkan pekerjaan kamu antar komputer.",
+    href: "/docs/github/introduction",
+    stage: 3,
+    stageLabel: "Tahap 3: Kolaborasi GitHub",
+    level: "Menengah",
+  },
+  {
+    id: "fork-issues",
+    title: "Fork & Sync serta Issues / Labels",
+    description: "Berkontribusi ke proyek orang lain lewat fork dan remote upstream, serta rapikan tugas dengan Issues dan Labels.",
+    href: "/docs/github/fork-sync",
+    stage: 3,
+    stageLabel: "Tahap 3: Kolaborasi GitHub",
+    level: "Menengah",
+  },
+  {
+    id: "pr-review",
+    title: "Pull Request & Code Review",
+    description: "Ajukan perubahan lewat Pull Request, lakukan diskusi review yang konstruktif, dan pilih strategi merge.",
+    href: "/docs/github/pull-request",
+    stage: 3,
+    stageLabel: "Tahap 3: Kolaborasi GitHub",
+    level: "Menengah",
+  },
+  {
+    id: "protection-release-pages",
+    title: "Branch Protection, Tag/Release & GitHub Pages",
+    description: "Lindungi branch utama, rilis versi resmi dengan SemVer, dan publikasikan situs statis gratis.",
+    href: "/docs/github/branch-protection",
+    stage: 3,
+    stageLabel: "Tahap 3: Kolaborasi GitHub",
+    level: "Menengah",
+  },
+  {
+    id: "github-cli",
+    title: "GitHub CLI (gh)",
+    description: "Kelola repo, issue, Pull Request, Actions, dan release langsung dari terminal menggunakan perintah gh.",
+    href: "/docs/github/github-cli",
+    stage: 3,
+    stageLabel: "Tahap 3: Kolaborasi GitHub",
+    level: "Menengah",
+  },
+
+  // Tahap 4: Lanjut & Otomasi
+  {
+    id: "rebase-cherry-pick",
+    title: "Rebase & Cherry-Pick",
+    description: "Rapikan riwayat commit dan salin commit spesifik lintas branch dengan tetap menjaga keamanan tim.",
+    href: "/docs/git/rebase",
+    stage: 4,
+    stageLabel: "Tahap 4: Lanjut & Otomasi",
+    level: "Lanjut",
+  },
+  {
+    id: "reset-revert-reflog",
+    title: "Reset vs Revert & Pemulihan Reflog",
+    description: "Pilih cara membatalkan commit yang aman untuk branch publik dan selamatkan riwayat yang sempat hilang.",
+    href: "/docs/git/reset-vs-revert",
+    stage: 4,
+    stageLabel: "Tahap 4: Lanjut & Otomasi",
+    level: "Lanjut",
+  },
+  {
+    id: "blame-bisect-hooks-worktree",
+    title: "Blame, Bisect, Hooks & Worktree",
+    description: "Lacak sumber bug lebih cepat, jalankan pemeriksaan lokal otomatis, dan kerjakan beberapa branch bersamaan.",
+    href: "/docs/git/blame-bisect",
+    stage: 4,
+    stageLabel: "Tahap 4: Lanjut & Otomasi",
+    level: "Lanjut",
+  },
+  {
+    id: "github-actions",
+    title: "GitHub Actions (CI/CD Dasar)",
+    description: "Otomatisasi pengecekan build, lint, dan pengujian setiap kali kamu push atau membuka Pull Request.",
+    href: "/docs/github/github-actions",
+    stage: 4,
+    stageLabel: "Tahap 4: Lanjut & Otomasi",
+    level: "Lanjut",
   },
 ];

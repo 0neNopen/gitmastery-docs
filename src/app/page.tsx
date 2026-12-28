@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo/build-page-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: siteConfig.title,
   description:
-    "Dokumentasi modern dan panduan langkah-demi-langkah untuk Git dan GitHub, dirancang untuk developer yang mengutamakan alur kerja yang bersih dan efisien.",
+    "Dokumentasi Git dan GitHub berbahasa Indonesia yang bertahap dari fondasi lokal hingga kolaborasi tim dan otomasi.",
   path: "/",
   type: "website",
 });
@@ -39,7 +39,7 @@ export default function HomePage() {
 
       <Footer
         columns={footerColumns}
-        tagline="Membangun standar baru dalam edukasi teknik. GitMastery membantu developer di seluruh Indonesia menguasai alur kerja Git yang profesional."
+        tagline="Panduan Git dan GitHub berbahasa Indonesia untuk membantu kamu belajar bertahap dan kerja tim lebih rapi."
       />
     </>
   );

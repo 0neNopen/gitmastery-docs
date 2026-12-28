@@ -15,17 +15,10 @@ export interface DocsLayoutProps {
   primaryNavLinks: NavLink[];
   footerColumns: NavGroup[];
   headings?: Heading[];
-  /** Expands the center content column for wide table-based pages such as Cheat Sheet. */
+  /** Expands the center column for wide table-based pages such as the Command Directory. */
   wideContent?: boolean;
 }
 
-/**
- * Full-bleed documentation shell: Navbar, Sidebar, TOC, and Footer span
- * the full viewport width edge-to-edge (eliminating dead side margins on
- * 1440px–1920px+ monitors), while the center article stays generously sized
- * (`max-w-4xl` for lessons, `max-w-5xl` for wide tables) and centered in
- * the main workspace for comfortable long-form reading.
- */
 export function DocsLayout({
   children,
   primaryNavLinks,
@@ -53,8 +46,8 @@ export function DocsLayout({
           <div className="flex w-full items-start gap-8 xl:gap-12">
             <article
               className={cn(
-                "mx-auto min-w-0 flex-1 prose prose-headings:scroll-mt-24",
-                wideContent ? "max-w-5xl" : "max-w-4xl"
+                "prose mx-auto min-w-0 flex-1 prose-headings:scroll-mt-24",
+                wideContent ? "max-w-5xl" : "max-w-[72ch]"
               )}
             >
               {children}
@@ -67,7 +60,7 @@ export function DocsLayout({
 
       <Footer
         columns={footerColumns}
-        tagline="Dokumentasi modern untuk developer yang ingin menguasai version control."
+        tagline="Dokumentasi Git dan GitHub berbahasa Indonesia untuk membantu kamu menguasai kontrol versi secara bertahap."
         fullWidth
       />
     </SidebarProvider>

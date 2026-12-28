@@ -4,6 +4,8 @@ export const log: LessonContent = {
   title: "Melihat Riwayat Commit",
   seoTitle: "Git Log - Cara Melihat Riwayat Commit",
   description: "Menelusuri seluruh titik riwayat commit yang pernah disimpan di dalam repositori.",
+  level: "Pemula",
+  stage: 2,
   objectives: [
     "Memahami fungsi dasar dan tampilan git log",
     "Mampu membaca riwayat commit ringkas dengan opsi --oneline",

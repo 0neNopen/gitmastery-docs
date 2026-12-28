@@ -5,6 +5,8 @@ export const introduction: LessonContent = {
   seoTitle: "Apa Itu Git? - Panduan Git untuk Pemula",
   description:
     "Kenalan dengan Git dari nol: mulai dari pengertian, alasan penggunaannya, hingga masalah nyata yang diselesaikannya.",
+  level: "Pemula",
+  stage: 1,
   objectives: [
     "Paham pengertian Git tanpa istilah teknis yang membingungkan",
     "Mengetahui masalah nyata yang dapat diselesaikan oleh Git",

@@ -6,57 +6,49 @@ export interface LearningCategory {
   description: string;
   href: string;
   icon: LucideIcon;
-  /** Alternates the icon accent between primary and tertiary, as in the approved design. */
-  accent: "primary" | "tertiary";
 }
 
 export const learningCategories: LearningCategory[] = [
   {
-    title: "Dasar-Dasar Git",
+    title: "Fondasi Git",
     description:
-      "Pahami konsep version control, staging, commit, dan branching dari nol hingga mahir di lingkungan lokal.",
+      "Pahami version control, konfigurasi identitas, staging area, commit, dan .gitignore dari nol di komputermu.",
     href: "/docs/git/introduction",
     icon: Terminal,
-    accent: "primary",
   },
   {
-    title: "Kolaborasi GitHub",
+    title: "Harian & Branch",
     description:
-      "Kenali GitHub mulai dari membuat akun dan repositori hingga alur Pull Request serta kolaborasi tim.",
-    href: "/docs/github/introduction",
-    icon: CloudCog,
-    accent: "tertiary",
-  },
-  {
-    title: "Riwayat & Log",
-    description:
-      "Baca sejarah proyek lewat git log, dan pahami bagaimana setiap commit tercatat sebagai titik pulih.",
-    href: "/docs/git/log",
-    icon: History,
-    accent: "primary",
+      "Gunakan log, diff, restore, stash, branch, serta penggabungan kode dengan aman termasuk penanganan konflik.",
+    href: "/docs/git/merge",
+    icon: GitMerge,
   },
   {
     title: "Sinkronisasi Remote",
     description:
-      "Hubungkan repositori lokal ke GitHub, lalu push dan pull perubahan antar mesin dengan aman.",
-    href: "/docs/github/remote",
+      "Hubungkan repositori lokal ke server remote, pahami beda fetch dan pull, lalu siapkan autentikasi SSH atau PAT.",
+    href: "/docs/git/remote",
     icon: RefreshCw,
-    accent: "tertiary",
   },
   {
-    title: "Menggabungkan Branch",
+    title: "Kolaborasi GitHub",
     description:
-      "Strategi merge dan cara menyelesaikan konflik saat dua baris pekerjaan bertemu.",
-    href: "/docs/git/merge",
-    icon: GitMerge,
-    accent: "primary",
+      "Pelajari fork & sync, issues, pull request, code review, branch protection, release, Pages, dan GitHub CLI (gh).",
+    href: "/docs/github/introduction",
+    icon: CloudCog,
   },
   {
-    title: "Tutorial Proyek",
+    title: "Pemulihan & Lanjut",
     description:
-      "Praktik langsung dari nol: buat proyek, git init, commit, hubungkan ke GitHub, hingga git push pertamamu.",
+      "Kuasai rebase, cherry-pick, reset vs revert, reflog, blame/bisect, hooks, worktree, dan GitHub Actions.",
+    href: "/docs/git/rebase",
+    icon: History,
+  },
+  {
+    title: "Tutorial & Direktori",
+    description:
+      "Praktikkan alur lengkap dari nol lewat tutorial Project Pertamaku atau cari perintah di Direktori Git & gh.",
     href: "/tutorials/project-pertamaku",
     icon: BookOpen,
-    accent: "tertiary",
   },
 ];

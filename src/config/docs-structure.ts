@@ -1,50 +1,123 @@
-/**
- * The entire documentation information architecture lives here. Adding
- * a new lesson slug to a category's `order` — and writing its content
- * file — is the only step needed to make it show up in the sidebar,
- * get a Previous/Next position, and resolve as a real route. Nothing
- * else in the system (sidebar, breadcrumb, navigation, routing) needs
- * to be told about it separately.
- */
+export interface DocsSubGroup {
+  title: string;
+  slugs: string[];
+}
+
 export interface DocsCategory {
-  /** URL segment, e.g. "git" → /docs/git/... */
   slug: string;
-  /** Display label used in the sidebar and breadcrumb. */
   label: string;
-  /** Lesson slugs in the order they should appear and be navigated through. */
   order: string[];
+  /** Optional sidebar grouping so beginners can see stages clearly without altering route URLs. */
+  subGroups: DocsSubGroup[];
 }
 
 export const docsStructure: DocsCategory[] = [
   {
     slug: "git",
     label: "Git",
+    subGroups: [
+      {
+        title: "Git — Fondasi",
+        slugs: [
+          "introduction",
+          "version-control",
+          "installation",
+          "configuration",
+          "init",
+          "add",
+          "status",
+          "commit",
+          "gitignore",
+        ],
+      },
+      {
+        title: "Git — Harian & Cabang",
+        slugs: ["log", "diff", "restore", "stash", "branch", "merge", "remote", "fetch"],
+      },
+      {
+        title: "Git — Lanjut",
+        slugs: [
+          "rebase",
+          "cherry-pick",
+          "reset-vs-revert",
+          "reflog",
+          "blame-bisect",
+          "hooks",
+          "worktree",
+        ],
+      },
+    ],
     order: [
       "introduction",
       "version-control",
       "installation",
       "configuration",
       "init",
+      "add",
       "status",
       "commit",
+      "gitignore",
       "log",
+      "diff",
+      "restore",
+      "stash",
       "branch",
       "merge",
       "remote",
+      "fetch",
+      "rebase",
+      "cherry-pick",
+      "reset-vs-revert",
+      "reflog",
+      "blame-bisect",
+      "hooks",
+      "worktree",
     ],
   },
   {
     slug: "github",
     label: "GitHub",
+    subGroups: [
+      {
+        title: "GitHub — Dasar & Sinkron",
+        slugs: ["introduction", "account", "authentication", "repository", "remote", "push", "pull", "clone"],
+      },
+      {
+        title: "GitHub — Kolaborasi",
+        slugs: [
+          "fork-sync",
+          "issues-labels",
+          "pull-request",
+          "code-review",
+          "branch-protection",
+          "tag-releases",
+          "github-pages",
+          "github-cli",
+        ],
+      },
+      {
+        title: "GitHub — Lanjut",
+        slugs: ["github-actions"],
+      },
+    ],
     order: [
       "introduction",
       "account",
+      "authentication",
       "repository",
       "remote",
       "push",
       "pull",
       "clone",
+      "fork-sync",
+      "issues-labels",
       "pull-request",
+      "code-review",
+      "branch-protection",
+      "tag-releases",
+      "github-pages",
+      "github-cli",
+      "github-actions",
     ],
   },
 ];

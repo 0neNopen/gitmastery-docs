@@ -7,22 +7,19 @@ import { DiagramFigure } from "./DiagramFigure";
 import { ExerciseBlock } from "./ExerciseBlock";
 import { PageNavigation } from "./PageNavigation";
 import { primaryNavLinks, footerColumns } from "@/config/navigation";
-import type { LessonContent } from "@/types/lesson";
+import { cn } from "@/lib/utils/cn";
+import type { LessonContent, LessonLevel, LessonStage } from "@/types/lesson";
 import type { AdjacentPage, Heading } from "@/types/navigation";
 
 export interface LessonTemplateProps {
   lesson: LessonContent;
-  /** This page's own URL, e.g. "/docs/git/init" — used for the last breadcrumb crumb. */
   href: string;
-  /** Category display name, e.g. "Git" — resolved from `docsStructure`, not stored on the lesson itself. */
   categoryLabel: string;
-  /** Where the category breadcrumb crumb links to — its first registered lesson. */
   categoryHref: string;
   previous?: AdjacentPage;
   next?: AdjacentPage;
 }
 
-/** Section id → heading text, in the fixed order every lesson follows. */
 const SECTION_TITLES = {
   objectives: "Tujuan Pembelajaran",
   explanation: "Penjelasan Konsep",
@@ -30,18 +27,26 @@ const SECTION_TITLES = {
   "code-example": "Contoh Perintah",
   output: "Hasil Eksekusi",
   tips: "Tips Praktis",
-  "common-mistakes": "Kesalahan Umum",
+  "common-mistakes": "Kesalahan Umum & Peringatan",
   summary: "Rangkuman Inti",
   exercise: "Tantangan Latihan",
 } as const;
 
 type SectionId = keyof typeof SECTION_TITLES;
 
-/**
- * Builds the "On this page" TOC directly from which optional fields the
- * lesson actually supplies — a lesson with no `commonMistakes` simply
- * never gets that heading, in the template and in the TOC alike.
- */
+const LEVEL_BADGE_CLASS: Record<LessonLevel, string> = {
+  Pemula: "border-accent-green/30 bg-accent-green/[0.08] text-accent-green",
+  Menengah: "border-accent-blue/30 bg-accent-blue/[0.08] text-accent-blue",
+  Lanjut: "border-primary/30 bg-primary/[0.08] text-primary",
+};
+
+const STAGE_LABELS: Record<LessonStage, string> = {
+  1: "Tahap 1: Fondasi",
+  2: "Tahap 2: Harian & Cabang",
+  3: "Tahap 3: Kolaborasi GitHub",
+  4: "Tahap 4: Lanjut & Otomasi",
+};
+
 function buildHeadings(lesson: LessonContent): Heading[] {
   const sections: SectionId[] = [
     "objectives",
@@ -58,10 +63,6 @@ function buildHeadings(lesson: LessonContent): Heading[] {
   return sections.map((id) => ({ id, text: SECTION_TITLES[id], level: 2 }));
 }
 
-/**
- * The one template every documentation page in the site renders
- * through. It owns the fixed section order and all of the section chrome.
- */
 export function LessonTemplate({
   lesson,
   href,
@@ -76,101 +77,110 @@ export function LessonTemplate({
     <DocsLayout primaryNavLinks={primaryNavLinks} footerColumns={footerColumns} headings={headings}>
       <Breadcrumb
         items={[
-          { label: "Dokumentasi", href: "/" },
+          { label: "Dokumentasi", href: "/docs/git/introduction" },
           { label: categoryLabel, href: categoryHref },
           { label: lesson.title, href },
         ]}
       />
 
-      {/* Title + Description */}
+      {(lesson.level || lesson.stage) && (
+        <div className="not-prose mb-3 flex flex-wrap items-center gap-2">
+          {lesson.level && (
+            <span
+              className={cn(
+                "inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium",
+                LEVEL_BADGE_CLASS[lesson.level]
+              )}
+            >
+              {lesson.level}
+            </span>
+          )}
+          {lesson.stage && (
+            <span className="inline-flex items-center rounded border border-border bg-surface-low px-2 py-0.5 text-xs font-medium text-foreground-muted">
+              {STAGE_LABELS[lesson.stage]}
+            </span>
+          )}
+        </div>
+      )}
+
       <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
         {lesson.title}
       </h1>
-      <p className="lead text-lg leading-relaxed text-foreground-muted mt-2 mb-8">
+      <p className="lead mb-8 mt-2 text-lg leading-relaxed text-foreground-muted">
         {lesson.description}
       </p>
 
-      {/* Learning Objectives */}
       <section aria-labelledby="objectives" className="mb-10">
-        <h2 id="objectives" className="text-xl font-bold tracking-tight text-foreground mb-4">
+        <h2 id="objectives" className="mb-4 text-xl font-bold tracking-tight text-foreground">
           Tujuan Pembelajaran
         </h2>
         <LearningObjectives items={lesson.objectives} />
       </section>
 
-      {/* Explanation */}
-      <section aria-labelledby="explanation" className="mb-10 leading-relaxed text-foreground/90">
-        <h2 id="explanation" className="text-xl font-bold tracking-tight text-foreground mb-4">
+      <section aria-labelledby="explanation" className="mb-10">
+        <h2 id="explanation" className="mb-4 text-xl font-bold tracking-tight text-foreground">
           Penjelasan Konsep
         </h2>
-        {lesson.explanation}
+        <div className="text-base leading-relaxed text-foreground/90">{lesson.explanation}</div>
       </section>
 
-      {/* Diagram (optional) */}
       {lesson.diagram && (
         <section aria-labelledby="diagram" className="mb-10">
-          <h2 id="diagram" className="text-xl font-bold tracking-tight text-foreground mb-4">
+          <h2 id="diagram" className="mb-4 text-xl font-bold tracking-tight text-foreground">
             Alur Visual
           </h2>
           <DiagramFigure caption={lesson.diagram.caption}>{lesson.diagram.content}</DiagramFigure>
         </section>
       )}
 
-      {/* Code Example */}
       <section aria-labelledby="code-example" className="mb-10">
-        <h2 id="code-example" className="text-xl font-bold tracking-tight text-foreground mb-4">
+        <h2 id="code-example" className="mb-4 text-xl font-bold tracking-tight text-foreground">
           Contoh Perintah
         </h2>
         <CodeBlock label={lesson.codeExample.label ?? "bash"} code={lesson.codeExample.code} />
       </section>
 
-      {/* Output (optional) */}
       {lesson.output && (
         <section aria-labelledby="output" className="mb-10">
-          <h2 id="output" className="text-xl font-bold tracking-tight text-foreground mb-4">
+          <h2 id="output" className="mb-4 text-xl font-bold tracking-tight text-foreground">
             Hasil Eksekusi
           </h2>
           <CodeBlock label={lesson.output.label ?? "output"} code={lesson.output.code} />
         </section>
       )}
 
-      {/* Tips (optional) */}
       {lesson.tips && (
-        <section aria-labelledby="tips" className="mb-10">
-          <h2 id="tips" className="text-xl font-bold tracking-tight text-foreground mb-4">
+        <section aria-labelledby="tips" className="mb-8">
+          <h2 id="tips" className="mb-4 text-xl font-bold tracking-tight text-foreground">
             Tips Praktis
           </h2>
           <Callout variant="tip">{lesson.tips}</Callout>
         </section>
       )}
 
-      {/* Common Mistakes (optional) */}
       {lesson.commonMistakes && (
         <section aria-labelledby="common-mistakes" className="mb-10">
-          <h2 id="common-mistakes" className="text-xl font-bold tracking-tight text-foreground mb-4">
-            Kesalahan Umum
+          <h2 id="common-mistakes" className="mb-4 text-xl font-bold tracking-tight text-foreground">
+            Kesalahan Umum &amp; Peringatan
           </h2>
           <Callout variant="warning">{lesson.commonMistakes}</Callout>
         </section>
       )}
 
-      {/* Summary */}
       <section aria-labelledby="summary" className="mb-10">
-        <h2 id="summary" className="text-xl font-bold tracking-tight text-foreground mb-4">
+        <h2 id="summary" className="mb-4 text-xl font-bold tracking-tight text-foreground">
           Rangkuman Inti
         </h2>
-        {lesson.summary}
+        <div className="text-base leading-relaxed text-foreground/90">{lesson.summary}</div>
       </section>
 
-      {/* Exercise */}
       <section aria-labelledby="exercise" className="mb-12">
-        <h2 id="exercise" className="text-xl font-bold tracking-tight text-foreground mb-4">
+        <h2 id="exercise" className="mb-4 text-xl font-bold tracking-tight text-foreground">
           Tantangan Latihan
         </h2>
         <ExerciseBlock>{lesson.exercise}</ExerciseBlock>
       </section>
 
-      {/* Previous / Next */}
       <PageNavigation previous={previous} next={next} />
     </DocsLayout>
   );

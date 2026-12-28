@@ -2,11 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { getDocNavigation } from "./get-doc-navigation";
 
-/**
- * These tests pin the end-to-end reading sequence the site promises:
- * Git lessons → GitHub lessons → capstone tutorial, with Previous/Next
- * crossing category boundaries instead of stopping dead at each edge.
- */
 describe("getDocNavigation", () => {
   it("gives the very first lesson no Previous link", () => {
     const { previous } = getDocNavigation("git", "introduction");
@@ -19,18 +14,18 @@ describe("getDocNavigation", () => {
   });
 
   it("carries the reader from the last Git lesson into the first GitHub lesson", () => {
-    const { next } = getDocNavigation("git", "remote");
+    const { next } = getDocNavigation("git", "worktree");
     expect(next?.href).toBe("/docs/github/introduction");
   });
 
   it("carries the reader from the last GitHub lesson into the tutorial", () => {
-    const { next } = getDocNavigation("github", "pull-request");
+    const { next } = getDocNavigation("github", "github-actions");
     expect(next?.href).toBe("/tutorials/project-pertamaku");
   });
 
   it("ends the sequence after the final tutorial — no dangling Next", () => {
     const { previous, next } = getDocNavigation("tutorial", "project-pertamaku");
-    expect(previous?.href).toBe("/docs/github/pull-request");
+    expect(previous?.href).toBe("/docs/github/github-actions");
     expect(next).toBeUndefined();
   });
 

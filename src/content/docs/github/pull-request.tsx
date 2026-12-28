@@ -5,6 +5,8 @@ export const pullRequest: LessonContent = {
   title: "Pull Request",
   seoTitle: "Pull Request - Cara Kolaborasi di GitHub",
   description: "Mekanisme pengajuan perubahan kode dari branch fitur ke cabang utama secara profesional.",
+  level: "Menengah",
+  stage: 3,
   objectives: [
     "Memahami konsep dan fungsi Pull Request (PR)",
     "Memahami alur kerja dari pembuatan cabang hingga penggabungan (merge)",

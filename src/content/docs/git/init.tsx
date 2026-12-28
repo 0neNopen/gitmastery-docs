@@ -5,6 +5,8 @@ export const init: LessonContent = {
   title: "Membuat Repository",
   seoTitle: "Git Init - Cara Membuat Repository Git",
   description: "Ubah folder proyek biasa menjadi repositori Git yang siap mencatat setiap riwayat.",
+  level: "Pemula",
+  stage: 1,
   objectives: [
     "Paham konsep repositori dengan bahasa sederhana",
     "Bisa menginisialisasi repositori Git baru dari folder biasa",

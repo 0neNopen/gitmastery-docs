@@ -9,40 +9,34 @@ import { buildPageMetadata } from "@/lib/seo/build-page-metadata";
 import type { Heading } from "@/types/navigation";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Roadmap Belajar Git & GitHub untuk Pemula",
+  title: "Roadmap Belajar Git & GitHub",
   description:
-    "Peta belajar Git dan GitHub dari nol: Pengenalan, Instalasi, Dasar Git, Branch, Merge, Remote Repository, GitHub, Kolaborasi, hingga Studi Kasus.",
+    "Peta belajar Git dan GitHub dalam 4 tahap: Fondasi, Harian & Cabang, Kolaborasi GitHub, hingga Lanjut & Otomasi.",
   path: "/curriculum",
 });
 
-/**
- * The TOC is derived straight from `roadmapSteps` — same pattern
- * `LessonTemplate` uses for its own headings — so the 9 steps and the
- * "On this page" list can never drift out of sync with each other.
- */
-const headings: Heading[] = roadmapSteps.map((step) => ({
-  id: step.id,
-  text: step.title,
+const stageHeadings: Heading[] = Array.from(
+  new Map(roadmapSteps.map((s) => [s.stage, s.stageLabel])).entries()
+).map(([stage, label]) => ({
+  id: `tahap-${stage}`,
+  text: label,
   level: 2,
 }));
 
-/**
- * The Learning Roadmap. Deliberately just a title, a short intro, and
- * the timeline — no progress tracker, no locked/completed states, no
- * terminal demo or achievement log. Those existed in the original
- * Stitch export but the approved brief for this page asked for a
- * simple, linear, easy-to-follow sequence, so this page renders exactly
- * that rather than the more elaborate original.
- */
 export default function CurriculumPage() {
   return (
-    <DocsLayout primaryNavLinks={primaryNavLinks} footerColumns={footerColumns} headings={headings}>
-      <Breadcrumb items={[{ label: "Dokumentasi", href: "/" }, { label: "Roadmap Belajar", href: "/curriculum" }]} />
+    <DocsLayout primaryNavLinks={primaryNavLinks} footerColumns={footerColumns} headings={stageHeadings}>
+      <Breadcrumb
+        items={[
+          { label: "Beranda", href: "/" },
+          { label: "Roadmap", href: "/curriculum" },
+        ]}
+      />
 
-      <h1>Roadmap Belajar Git & GitHub</h1>
+      <h1>Roadmap Belajar Git &amp; GitHub</h1>
       <p className="lead text-lg text-foreground-muted">
-        Urutan belajar Git dan GitHub dari nol hingga siap berkolaborasi dalam tim. Ikuti tahapan
-        di bawah secara berurutan karena setiap langkah membangun fondasi penting untuk langkah berikutnya.
+        Urutan belajar dari nol sampai siap berkolaborasi dan mengotomasi proyekmu. Ikuti Tahap 1
+        dan 2 dulu agar fondasimu kuat, lalu lanjut ke Tahap 3 dan 4 sesuai kebutuhan.
       </p>
 
       <div className="not-prose mt-10">

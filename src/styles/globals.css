@@ -3,103 +3,111 @@
 @tailwind utilities;
 
 /**
- * Color tokens live here, not scattered across Tailwind config or
- * components — this is the only file a theme change ever touches.
+ * Design tokens for GitMastery.
  *
- * `:root` is the new light theme, tuned for WCAG AA contrast.
- * `.dark` is the original approved dark theme, values unchanged from
- * before dark mode existed — nothing about the existing visual
- * identity moves when dark mode is active.
- *
- * `--primary`, `--primary-foreground`, and the four `--accent-*` hues
- * are intentionally identical across both themes: the brand color and
- * semantic accent colors never change, only the surfaces and text
- * around them do.
+ * Light mode uses a soft off-white canvas (#f7f9fb) with crisp white
+ * cards (#ffffff) and subtle hairline borders (#cfd6df) so sections
+ * separate cleanly without harsh white glare or stacked shadows.
+ * Dark mode uses a calm deep-slate canvas (#0b141c) with elevated flat
+ * cards (#131b24) and matching hairline borders.
  */
 :root {
   color-scheme: light;
-  --surface: 0 0% 100%; /* white */
-  --surface-dim: 210 20% 98%;
-  --surface-low: 210 20% 97%; /* cards */
-  --surface-high: 210 16% 93%;
+  --surface: 210 25% 97.5%; /* #f7f9fb — soft, glare-free reading canvas */
+  --surface-dim: 210 22% 95%; /* #eef2f5 — subtle chrome contrast */
+  --surface-low: 0 0% 100%; /* #ffffff — crisp flat cards */
+  --surface-high: 210 20% 92.5%; /* #e8edf2 — hover & inline code fill */
 
-  --border: 210 15% 88%;
+  --border: 214 16% 84%; /* #ced5df — calm 1px hairline */
 
-  --foreground: 215 28% 12%; /* near-black, ~15.5:1 on white */
-  --foreground-muted: 215 12% 36%; /* ~7.3:1 on white */
+  --foreground: 216 28% 12%; /* near-black, ~15:1 on light canvas */
+  --foreground-muted: 215 14% 34%; /* ~7.4:1 on light canvas & white */
 
-  --primary: 12 82% 43%; /* Deep Git Orange #C83814 — ≥4.5:1 AA on white, surface-low, and primary/10 */
+  --primary: 12 78% 41%; /* #ba3413 — Git Orange, >=5.1:1 AA on white & surface */
   --primary-foreground: 0 0% 100%;
 
-  --accent-blue: 217 91% 48%; /* ≥4.5:1 on white */
-  --accent-green: 142 71% 27%; /* ≥5.2:1 on white and code-surface */
-  --accent-yellow: 36 92% 31%; /* ≥5.3:1 on white */
-  --accent-red: 0 72% 45%;
+  --accent-blue: 214 82% 40%; /* >=5.3:1 on white */
+  --accent-green: 145 68% 26%; /* >=5.5:1 on white */
+  --accent-yellow: 36 88% 30%; /* >=5.5:1 on white */
+  --accent-red: 0 70% 42%; /* >=5.1:1 on white */
 
-  /* Code block surface + syntax token colors — a light, slightly cool
-     gray rather than pure white, so the terminal window still reads
-     as a distinct surface against the page (GitHub Docs uses the same
-     approach for its light-theme code blocks). */
-  --code-surface: 220 14% 96%;
-  --code-header: 220 13% 91%;
-  --code-border: 220 13% 85%;
-  --code-text: 220 20% 15%;
-  --code-muted: 220 10% 38%; /* ≥5.2:1 on --code-header and ~6.0:1 on --code-surface */
-  --code-string: 152 62% 30%; /* darkened for contrast on a light surface */
-  --code-flag: 205 82% 36%;
+  /* Code block surface + syntax tokens (distinct slate-tinted surface) */
+  --code-surface: 216 24% 94.5%;
+  --code-header: 216 20% 90%;
+  --code-border: 214 17% 81%;
+  --code-text: 218 22% 14%;
+  --code-muted: 216 11% 36%;
+  --code-string: 150 62% 28%;
+  --code-flag: 207 82% 34%;
 }
 
 .dark {
   color-scheme: dark;
   --surface: 210 33% 7%; /* #0b141c */
-  --surface-dim: 210 33% 7%;
-  --surface-low: 213 24% 11%; /* #141c25 */
-  --surface-high: 210 20% 16%; /* #222b33 */
+  --surface-dim: 210 33% 6%;
+  --surface-low: 212 27% 10.5%; /* #131b24 — distinct flat cards */
+  --surface-high: 210 22% 16%; /* #202a33 */
 
-  --border: 210 12% 20%;
+  --border: 210 16% 22%; /* #2f3943 */
 
-  --foreground: 213 30% 90%; /* #dae3ef */
-  --foreground-muted: 213 12% 65%;
+  --foreground: 213 30% 91%; /* #dce4ef */
+  --foreground-muted: 213 14% 66%;
 
-  --primary: 12 88% 58%; /* Vibrant Git Orange #F25B36 — ≥5.2:1 on dark surfaces */
-  --primary-foreground: 210 33% 7%; /* Dark ink on bright primary CTA — 5.69:1 AA */
+  --primary: 12 86% 59%; /* #f15d3b — >=5.2:1 on dark surfaces */
+  --primary-foreground: 210 33% 7%; /* >=5.6:1 dark ink on primary CTA */
 
-  --accent-blue: 217 100% 74%;
-  --accent-green: 142 71% 45%;
-  --accent-yellow: 45 93% 58%;
-  --accent-red: 0 84% 65%;
+  --accent-blue: 214 95% 74%;
+  --accent-green: 142 66% 48%;
+  --accent-yellow: 43 90% 58%;
+  --accent-red: 0 82% 66%;
 
-  /* Near-black terminal surface — the look CodeBlock always had before
-     this file distinguished code tokens from the page's own surface
-     tokens; unchanged here, just given its own named variables. */
-  --code-surface: 220 20% 9%;
-  --code-header: 220 16% 14%;
-  --code-border: 220 15% 22%;
-  --code-text: 210 20% 92%;
-  --code-muted: 215 12% 58%;
-  --code-string: 152 55% 55%;
-  --code-flag: 199 75% 62%;
+  --code-surface: 215 26% 8.5%;
+  --code-header: 215 22% 12.5%;
+  --code-border: 213 17% 20%;
+  --code-text: 210 22% 91%;
+  --code-muted: 214 13% 60%;
+  --code-string: 152 55% 56%;
+  --code-flag: 200 78% 64%;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  caret-color: hsl(var(--primary));
 }
 
 body {
   @apply bg-surface text-foreground antialiased transition-colors duration-150;
+  overflow-x: clip;
 }
 
-/**
- * The small uppercase "eyebrow" label used above sidebar groups, footer
- * columns, TOC, search result groups, and the exercise "Challenge" tag.
- * Previously the same four utility classes were retyped by hand in five
- * different components — consolidated here so the one place to change
- * letter-spacing or size is this rule, not five call sites.
- */
+::selection {
+  background-color: hsl(var(--primary) / 0.18);
+  color: hsl(var(--foreground));
+}
+
 @layer components {
   .label-eyebrow {
-    @apply text-xs font-semibold uppercase tracking-widest;
+    @apply text-xs font-semibold uppercase tracking-wider;
   }
+
+  /* Ensure inline code never renders literal typography backticks and reads cleanly as a subtle chip */
+  .prose :not(pre) > code {
+    @apply rounded border border-border bg-surface-high px-1.5 py-0.5 font-mono text-[0.875em] font-medium text-foreground;
+  }
+
+  .prose :not(pre) > code::before,
+  .prose :not(pre) > code::after {
+    content: none !important;
+  }
+
+  .prose a {
+    text-underline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Respect motion preferences site-wide */
@@ -114,13 +122,13 @@ body {
   }
 }
 
-/* Visible keyboard focus ring, matched to brand primary */
+/* Visible keyboard focus ring matched to brand primary */
 :focus-visible {
   outline: 2px solid hsl(var(--primary));
   outline-offset: 2px;
 }
 
-/* Subtle theme-aware scrollbars so Linux/Windows Chromium never renders harsh white bars in dark mode */
+/* Theme-aware thin scrollbars */
 * {
   scrollbar-width: thin;
   scrollbar-color: hsl(var(--border)) transparent;

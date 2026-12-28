@@ -5,6 +5,8 @@ export const clone: LessonContent = {
   title: "Clone",
   seoTitle: "Git Clone - Cara Download Project dari GitHub",
   description: "Mengunduh salinan lengkap repositori GitHub beserta seluruh riwayat commit ke komputer lokal.",
+  level: "Menengah",
+  stage: 3,
   objectives: [
     "Memahami fungsi dasar dan manfaat git clone",
     "Mengetahui perbedaan penggunaan antara git clone dan git remote add",

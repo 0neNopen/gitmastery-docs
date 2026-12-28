@@ -20,7 +20,7 @@ export function SidebarGroup({ title, items }: NavGroup) {
       <div
         role="group"
         aria-labelledby={labelId}
-        className="space-y-0.5 border-l border-foreground/10 pl-0"
+        className="space-y-0.5 border-l border-border pl-1"
       >
         {items.map((item) => (
           <SidebarLink key={item.href} {...item} />

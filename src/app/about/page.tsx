@@ -15,7 +15,7 @@ export default function AboutPage() {
     <DocsLayout primaryNavLinks={primaryNavLinks} footerColumns={footerColumns} headings={[]}>
       <Breadcrumb
         items={[
-          { label: "Dokumentasi", href: "/" },
+          { label: "Beranda", href: "/" },
           { label: "Tentang", href: "/about" },
         ]}
       />

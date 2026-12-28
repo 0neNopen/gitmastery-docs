@@ -3,20 +3,25 @@ import type { SearchDocument } from "@/types/search";
 
 const GLOSSARY_KEYWORDS: Record<string, string[]> = {
   repository: ["repo", "repositori", "glossary", "glosarium"],
-  commit: ["snapshot", "simpan perubahan", "glossary", "glosarium"],
-  branch: ["cabang", "percabangan", "glossary", "glosarium"],
-  merge: ["gabung branch", "penggabungan", "glossary", "glosarium"],
-  fork: ["salin repo", "open source", "glossary", "glosarium"],
-  head: ["pointer", "detached head", "glossary", "glosarium"],
-  remote: ["origin", "server", "cloud", "glossary", "glosarium"],
-  "pull-request": ["pr", "code review", "glossary", "glosarium"],
+  "staging-area": ["staging", "index", "git add", "glosarium"],
+  commit: ["snapshot", "simpan perubahan", "glosarium"],
+  gitignore: [".gitignore", "ignore", "glosarium"],
+  branch: ["cabang", "percabangan", "glosarium"],
+  merge: ["gabung branch", "penggabungan", "glosarium"],
+  stash: ["simpan sementara", "glosarium"],
+  fork: ["salin repo", "open source", "glosarium"],
+  head: ["pointer", "detached head", "glosarium"],
+  remote: ["origin", "upstream", "server", "glosarium"],
+  "ssh-key": ["ssh", "kunci ssh", "autentikasi", "glosarium"],
+  "pull-request": ["pr", "code review", "glosarium"],
+  tag: ["release", "semver", "versi", "glosarium"],
+  rebase: ["linear", "squash", "glosarium"],
+  reflog: ["recovery", "pulihkan commit", "glosarium"],
+  worktree: ["multi branch", "glosarium"],
+  "github-cli": ["gh", "cli", "glosarium"],
+  "ci-cd": ["actions", "otomasi", "workflow", "glosarium"],
 };
 
-/**
- * Derived directly from `glossaryEntries` so search results match the
- * Indonesian definitions on `/reference/glossary` and link straight to
- * each term's anchor (`#term-<slug>`).
- */
 export const glossaryDocuments: SearchDocument[] = glossaryEntries.map((entry): SearchDocument => ({
   id: `glossary-${entry.slug}`,
   category: "Glossary",

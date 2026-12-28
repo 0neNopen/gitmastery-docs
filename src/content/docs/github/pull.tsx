@@ -5,6 +5,8 @@ export const pull: LessonContent = {
   title: "Pull",
   seoTitle: "Git Pull - Cara Mengambil Update dari GitHub",
   description: "Mengambil dan menyinkronkan pembaruan kode terbaru dari GitHub ke komputer lokal.",
+  level: "Menengah",
+  stage: 3,
   objectives: ["Memahami fungsi dan mekanisme git pull", "Mengetahui waktu yang tepat untuk melakukan pull"],
   explanation: (
     <>

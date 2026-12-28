@@ -4,6 +4,8 @@ export const introduction: LessonContent = {
   title: "Apa Itu GitHub?",
   seoTitle: "Apa Itu GitHub? - Panduan GitHub untuk Pemula",
   description: "Mengenal GitHub sebagai platform daring untuk menyimpan, mencadangkan, dan mengolaborasikan repositori Git.",
+  level: "Pemula",
+  stage: 3,
   objectives: [
     "Memahami pengertian dan fungsi utama GitHub",
     "Mengetahui hubungan serta perbedaan mendasar antara Git dan GitHub",

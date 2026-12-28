@@ -58,6 +58,29 @@ export const projectPertamaku: TutorialContent = {
       },
     },
     {
+      title: "Mengecek dan Mengatur Identitas Git",
+      description: (
+        <p>
+          Sebelum membuat commit pertama, pastikan Git sudah mengenali nama dan email kamu agar setiap
+          riwayat perubahan tercatat dengan jelas.
+        </p>
+      ),
+      command: {
+        label: "bash",
+        code: `$ git config --global user.name "Nama Kamu"\n$ git config --global user.email "email@example.com"\n$ git config --global init.defaultBranch main\n$ git config --list`,
+      },
+      commandExplanation: (
+        <p>
+          Ganti nama dan email dengan milikmu (idealnya sama dengan email akun GitHub kamu). Jika
+          sebelumnya sudah pernah diatur, cukup periksa dengan <code>git config --list</code>.
+        </p>
+      ),
+      expectedOutput: {
+        label: "output",
+        code: `user.name=Nama Kamu\nuser.email=email@example.com\ninit.defaultbranch=main`,
+      },
+    },
+    {
       title: "Menjalankan git init",
       description: (
         <p>

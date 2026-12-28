@@ -4,6 +4,8 @@ export const repository: LessonContent = {
   title: "Membuat Repository GitHub",
   seoTitle: "Cara Membuat Repository di GitHub",
   description: "Membuat wadah repositori online di GitHub untuk menampung proyek belajar-git kamu.",
+  level: "Pemula",
+  stage: 3,
   objectives: [
     "Memahami konsep repositori daring di GitHub",
     "Mampu membuat repositori baru di GitHub",

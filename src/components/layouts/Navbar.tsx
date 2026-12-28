@@ -43,7 +43,7 @@ export function Navbar({
   githubHref,
 }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 h-16 w-full border-b border-foreground/10 bg-surface/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 h-16 w-full border-b border-border bg-surface/95 backdrop-blur-sm">
       <div
         className={cn(
           "flex h-full w-full items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8",
@@ -83,7 +83,7 @@ export function Navbar({
               href={ctaHref}
               className={cn(
                 buttonVariants({ size: "sm" }),
-                "hidden whitespace-nowrap rounded-lg px-3.5 py-1.5 font-semibold shadow-sm shadow-primary/20 transition-all hover:shadow-md hover:shadow-primary/30 lg:inline-flex"
+                "hidden whitespace-nowrap rounded-lg px-3.5 py-1.5 font-semibold transition-colors lg:inline-flex"
               )}
             >
               {ctaLabel}

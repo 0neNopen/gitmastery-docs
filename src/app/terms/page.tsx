@@ -16,7 +16,7 @@ export default function TermsPage() {
     <DocsLayout primaryNavLinks={primaryNavLinks} footerColumns={footerColumns} headings={[]}>
       <Breadcrumb
         items={[
-          { label: "Dokumentasi", href: "/" },
+          { label: "Beranda", href: "/" },
           { label: "Syarat & Ketentuan", href: "/terms" },
         ]}
       />

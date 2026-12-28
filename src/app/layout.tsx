@@ -54,17 +54,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f9fb" },
     { media: "(prefers-color-scheme: dark)", color: "#0b141c" },
   ],
 };
 
-/**
- * `suppressHydrationWarning` on `<html>` is required here, and only
- * here: the inline script below sets the `dark` class before React
- * ever hydrates, so the server-rendered markup and the first client
- * render legitimately disagree on that one attribute.
- */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html

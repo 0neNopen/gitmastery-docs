@@ -5,20 +5,16 @@ import { troubleshooting, troubleshootingOrder } from "@/content/troubleshooting
 import { tutorials } from "@/content/tutorials";
 import type { NavGroup } from "@/types/navigation";
 
-/**
- * Builds the complete documentation sidebar dynamically from the site's
- * registries (`docsStructure`/`docsRegistry`, `tutorials`, `faqRegistry`,
- * and `troubleshooting`), plus core reference pages — so every learning
- * and reference section stays discoverable and highlights its active page.
- */
 export function getSidebarGroups(): NavGroup[] {
-  const docGroups: NavGroup[] = docsStructure.map((category) => ({
-    title: category.label,
-    items: category.order.flatMap((slug) => {
-      const lesson = docsRegistry[category.slug]?.[slug];
-      return lesson ? [{ label: lesson.title, href: `/docs/${category.slug}/${slug}` }] : [];
-    }),
-  }));
+  const docGroups: NavGroup[] = docsStructure.flatMap((category) =>
+    category.subGroups.map((subGroup) => ({
+      title: subGroup.title,
+      items: subGroup.slugs.flatMap((slug) => {
+        const lesson = docsRegistry[category.slug]?.[slug];
+        return lesson ? [{ label: lesson.title, href: `/docs/${category.slug}/${slug}` }] : [];
+      }),
+    }))
+  );
 
   const tutorialItems = Object.entries(tutorials).map(([slug, tutorial]) => ({
     label: tutorial.title,
@@ -29,7 +25,7 @@ export function getSidebarGroups(): NavGroup[] {
     title: "Referensi",
     items: [
       { label: "Roadmap Belajar", href: "/curriculum" },
-      { label: "Git Cheat Sheet", href: "/reference/cheat-sheet" },
+      { label: "Direktori Perintah (Git & gh)", href: "/reference/cheat-sheet" },
       { label: "Glosarium", href: "/reference/glossary" },
     ],
   };

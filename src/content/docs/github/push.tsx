@@ -5,6 +5,8 @@ export const push: LessonContent = {
   title: "Push",
   seoTitle: "Git Push - Cara Mengirim Project ke GitHub",
   description: "Kirim dan unggah seluruh riwayat commit lokal ke repositori GitHub.",
+  level: "Menengah",
+  stage: 3,
   objectives: ["Memahami fungsi git push", "Mampu mengirimkan commit pertama ke GitHub"],
   explanation: (
     <>

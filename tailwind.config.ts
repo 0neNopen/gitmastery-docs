@@ -1,12 +1,5 @@
 import type { Config } from "tailwindcss";
 
-/**
- * GitMastery design tokens.
- *
- * Values are pulled from the project's design system (see /docs/DESIGN.md)
- * and exposed as CSS variables in `globals.css` so both light/dark themes
- * and future rebrands only ever require editing one file.
- */
 const config: Config = {
   darkMode: "class",
   content: ["./src/**/*.{ts,tsx,mdx}"],
@@ -87,11 +80,6 @@ const config: Config = {
       typography: {
         DEFAULT: {
           css: {
-            // Map prose's color roles directly onto our theme tokens.
-            // Because --foreground/--foreground-muted/--border already
-            // flip between the light and dark palettes in globals.css,
-            // `prose` alone now adapts to the active theme — there's no
-            // separate "inverted" palette to keep in sync by hand.
             "--tw-prose-body": "hsl(var(--foreground-muted))",
             "--tw-prose-headings": "hsl(var(--foreground))",
             "--tw-prose-bold": "hsl(var(--foreground))",
@@ -104,30 +92,9 @@ const config: Config = {
             "--tw-prose-th-borders": "hsl(var(--border))",
             "--tw-prose-td-borders": "hsl(var(--border))",
             maxWidth: "none",
-            code: {
-              "&::before": { content: "none" },
-              "&::after": { content: "none" },
-            },
+            "code::before": { content: "none" },
+            "code::after": { content: "none" },
           },
-        },
-      },
-      animation: {
-        shimmer: "shimmer 2.5s infinite",
-        "fade-in-up": "fade-in-up 0.5s ease-out forwards",
-        "pulse-subtle": "pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-      },
-      keyframes: {
-        shimmer: {
-          "0%": { transform: "translateX(-100%)" },
-          "100%": { transform: "translateX(100%)" },
-        },
-        "fade-in-up": {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "pulse-subtle": {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.6" },
         },
       },
     },

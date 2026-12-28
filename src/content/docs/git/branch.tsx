@@ -5,6 +5,8 @@ export const branch: LessonContent = {
   title: "Membuat Branch",
   seoTitle: "Git Branch - Cara Membuat Branch Baru",
   description: "Eksplorasi fitur baru di ruang kerja terpisah tanpa mengganggu kode utama.",
+  level: "Menengah",
+  stage: 2,
   objectives: [
     "Memahami konsep branch dengan analogi cabang cerita",
     "Mampu membuat dan berpindah ke branch baru",
