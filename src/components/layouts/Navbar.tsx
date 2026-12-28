@@ -43,7 +43,7 @@ export function Navbar({
   githubHref,
 }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 h-16 w-full border-b border-border bg-surface/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 h-16 w-full border-b border-border/80 bg-surface/85 backdrop-blur-md">
       <div
         className={cn(
           "flex h-full w-full items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8",

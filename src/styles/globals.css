@@ -5,69 +5,70 @@
 /**
  * Design tokens for GitMastery.
  *
- * Light mode uses a soft off-white canvas (#f7f9fb) with crisp white
- * cards (#ffffff) and subtle hairline borders (#cfd6df) so sections
- * separate cleanly without harsh white glare or stacked shadows.
- * Dark mode uses a calm deep-slate canvas (#0b141c) with elevated flat
- * cards (#131b24) and matching hairline borders.
+ * Light mode uses a soft off-white canvas (#f6f8fb) with crisp white
+ * cards (#ffffff) and subtle hairline borders so sections separate
+ * cleanly without stark white glare or stacked shadows.
+ * Dark mode keeps the original deep navy-slate identity (#0b141c) with
+ * elevated cards (#131c26), calm cool-slate muted ink, and warm Git
+ * Orange paired with crisp companion blue.
  */
 :root {
   color-scheme: light;
-  --surface: 210 25% 97.5%; /* #f7f9fb — soft, glare-free reading canvas */
-  --surface-dim: 210 22% 95%; /* #eef2f5 — subtle chrome contrast */
+  --surface: 214 30% 97.5%; /* #f6f8fb — soft, glare-free reading canvas */
+  --surface-dim: 213 26% 94.5%; /* #edf1f6 — subtle section band contrast */
   --surface-low: 0 0% 100%; /* #ffffff — crisp flat cards */
-  --surface-high: 210 20% 92.5%; /* #e8edf2 — hover & inline code fill */
+  --surface-high: 212 24% 92%; /* #e6ebf1 — hover & inline code fill */
 
-  --border: 214 16% 84%; /* #ced5df — calm 1px hairline */
+  --border: 214 19% 83%; /* #cbd4e0 — calm 1px hairline */
 
-  --foreground: 216 28% 12%; /* near-black, ~15:1 on light canvas */
-  --foreground-muted: 215 14% 34%; /* ~7.4:1 on light canvas & white */
+  --foreground: 216 30% 12%; /* near-black, ~15:1 on light canvas */
+  --foreground-muted: 215 16% 34%; /* ~7.3:1 on light canvas & white */
 
-  --primary: 12 78% 41%; /* #ba3413 — Git Orange, >=5.1:1 AA on white & surface */
+  --primary: 12 80% 41%; /* #bd3615 — Git Orange, >=5.1:1 AA on white & surface */
   --primary-foreground: 0 0% 100%;
 
-  --accent-blue: 214 82% 40%; /* >=5.3:1 on white */
+  --accent-blue: 215 80% 41%; /* #1555bd — companion blue, >=5.8:1 AA on white */
   --accent-green: 145 68% 26%; /* >=5.5:1 on white */
   --accent-yellow: 36 88% 30%; /* >=5.5:1 on white */
   --accent-red: 0 70% 42%; /* >=5.1:1 on white */
 
   /* Code block surface + syntax tokens (distinct slate-tinted surface) */
-  --code-surface: 216 24% 94.5%;
-  --code-header: 216 20% 90%;
-  --code-border: 214 17% 81%;
-  --code-text: 218 22% 14%;
-  --code-muted: 216 11% 36%;
+  --code-surface: 216 26% 95%;
+  --code-header: 216 22% 90.5%;
+  --code-border: 214 18% 81%;
+  --code-text: 218 24% 14%;
+  --code-muted: 216 12% 36%;
   --code-string: 150 62% 28%;
   --code-flag: 207 82% 34%;
 }
 
 .dark {
   color-scheme: dark;
-  --surface: 210 33% 7%; /* #0b141c */
-  --surface-dim: 210 33% 6%;
-  --surface-low: 212 27% 10.5%; /* #131b24 — distinct flat cards */
-  --surface-high: 210 22% 16%; /* #202a33 */
+  --surface: 210 33% 7%; /* #0b141c — original deep navy-slate canvas */
+  --surface-dim: 211 32% 8.5%; /* #0f1721 — subtle section band shift */
+  --surface-low: 212 28% 11%; /* #141d27 — distinct elevated cards */
+  --surface-high: 212 23% 16%; /* #1f2934 */
 
-  --border: 210 16% 22%; /* #2f3943 */
+  --border: 212 20% 20%; /* #293440 */
 
-  --foreground: 213 30% 91%; /* #dce4ef */
-  --foreground-muted: 213 14% 66%;
+  --foreground: 213 33% 91%; /* #dce6f2 */
+  --foreground-muted: 213 18% 66%; /* #97a8bc — cool slate, readable & calm */
 
-  --primary: 12 86% 59%; /* #f15d3b — >=5.2:1 on dark surfaces */
-  --primary-foreground: 210 33% 7%; /* >=5.6:1 dark ink on primary CTA */
+  --primary: 12 88% 59%; /* #f25e3b — warm Git Orange, >=5.5:1 on dark surfaces */
+  --primary-foreground: 210 33% 7%; /* >=5.7:1 dark ink on primary CTA */
 
-  --accent-blue: 214 95% 74%;
-  --accent-green: 142 66% 48%;
-  --accent-yellow: 43 90% 58%;
-  --accent-red: 0 82% 66%;
+  --accent-blue: 212 96% 72%; /* #72b4fc — crisp companion blue */
+  --accent-green: 142 66% 52%; /* #34d26b */
+  --accent-yellow: 43 90% 61%; /* #f4c243 */
+  --accent-red: 0 84% 68%; /* #f26c6c */
 
-  --code-surface: 215 26% 8.5%;
-  --code-header: 215 22% 12.5%;
-  --code-border: 213 17% 20%;
-  --code-text: 210 22% 91%;
-  --code-muted: 214 13% 60%;
-  --code-string: 152 55% 56%;
-  --code-flag: 200 78% 64%;
+  --code-surface: 217 28% 8.5%;
+  --code-header: 216 24% 12.5%;
+  --code-border: 215 20% 21%;
+  --code-text: 212 28% 92%;
+  --code-muted: 214 15% 62%;
+  --code-string: 152 56% 58%;
+  --code-flag: 202 82% 66%;
 }
 
 html {

@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Check, Copy, Terminal as TerminalIcon, GitBranch, GitCommitHorizontal } from "lucide-react";
 
+import { highlightCode } from "@/components/docs/code-highlight";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { cn } from "@/lib/utils/cn";
 
@@ -58,6 +59,7 @@ const TERMINAL_SNIPPETS: TerminalSnippet[] = [
         output: [
           " M src/components/HeroSection.tsx",
           " A src/components/CategoryCard.tsx",
+          "?? src/styles/tokens.css",
         ],
       },
     ],
@@ -84,6 +86,49 @@ const TERMINAL_SNIPPETS: TerminalSnippet[] = [
   },
 ];
 
+function renderOutputLine(line: string) {
+  if (
+    line.startsWith("[main") ||
+    line.startsWith("Switched to") ||
+    line.startsWith("branch 'main' set up")
+  ) {
+    return <span className="text-accent-green">{line}</span>;
+  }
+
+  if (line.startsWith(" M ")) {
+    return (
+      <>
+        <span className="font-semibold text-accent-yellow"> M </span>
+        <span className="text-code-text/85">{line.slice(3)}</span>
+      </>
+    );
+  }
+
+  if (line.startsWith(" A ")) {
+    return (
+      <>
+        <span className="font-semibold text-accent-green"> A </span>
+        <span className="text-code-text/85">{line.slice(3)}</span>
+      </>
+    );
+  }
+
+  if (line.startsWith("?? ")) {
+    return (
+      <>
+        <span className="font-semibold text-accent-red">?? </span>
+        <span className="text-code-text/85">{line.slice(3)}</span>
+      </>
+    );
+  }
+
+  if (line.startsWith(" * [new branch]") || line.startsWith("To https://")) {
+    return <span className="text-accent-blue">{line}</span>;
+  }
+
+  return <span>{line}</span>;
+}
+
 export function HeroTerminal() {
   const [activeTabId, setActiveTabId] = useState<string>("init");
   const { copied, copy, reset } = useCopyToClipboard();
@@ -100,8 +145,18 @@ export function HeroTerminal() {
   }
 
   return (
-    <div className="mx-auto mt-10 w-full max-w-3xl text-left">
-      <div className="overflow-hidden rounded-lg border border-code-border bg-code-surface">
+    <div className="relative mx-auto mt-10 w-full max-w-3xl text-left">
+      {/* Subtle restrained halo behind the focal terminal */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-3 -z-10 rounded-2xl opacity-80 dark:opacity-100"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 68% 58% at 50% 50%, hsl(var(--primary) / 0.14), hsl(var(--accent-blue) / 0.08) 52%, transparent 80%)",
+        }}
+      />
+
+      <div className="overflow-hidden rounded-xl border border-code-border bg-code-surface shadow-[0_18px_45px_-22px_rgba(15,23,42,0.18)] dark:shadow-[0_24px_56px_-20px_rgba(0,0,0,0.75)]">
         {/* Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-code-border bg-code-header px-3 py-2">
           <div
@@ -122,10 +177,10 @@ export function HeroTerminal() {
                   aria-controls={`${tabBaseId}-panel`}
                   onClick={() => selectTab(snippet.id)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isSelected
-                      ? "bg-code-surface text-code-text border border-code-border"
-                      : "text-code-muted border border-transparent hover:text-code-text"
+                      ? "border-code-border bg-code-surface text-primary shadow-sm shadow-black/5 dark:shadow-none"
+                      : "border-transparent text-code-muted hover:bg-code-border/35 hover:text-code-text"
                   )}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -139,7 +194,7 @@ export function HeroTerminal() {
             type="button"
             onClick={() => copy(fullRawCommands)}
             aria-label={copied ? "Perintah berhasil disalin" : "Salin perintah terminal"}
-            className="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs text-code-muted transition-colors hover:bg-code-border/50 hover:text-code-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-code-muted transition-colors hover:bg-code-border/50 hover:text-code-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5 text-accent-green" aria-hidden="true" />
@@ -157,20 +212,22 @@ export function HeroTerminal() {
           aria-labelledby={`${tabBaseId}-tab-${activeSnippet.id}`}
           className="overflow-x-auto p-4 font-mono text-sm leading-relaxed text-code-text sm:p-5"
         >
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {activeSnippet.commands.map((item) => (
-              <div key={item.command} className="space-y-1">
+              <div key={item.command} className="space-y-1.5">
                 <div className="flex items-start gap-2 whitespace-nowrap">
-                  <span className="select-none text-code-muted" aria-hidden="true">
+                  <span className="select-none font-semibold text-primary" aria-hidden="true">
                     $
                   </span>
-                  <span className="font-medium text-code-text">{item.command}</span>
+                  <div className="min-w-0 font-medium text-code-text">
+                    {highlightCode(item.command, "bash")}
+                  </div>
                 </div>
                 {item.output && (
-                  <div className="space-y-0.5 pl-4 text-xs text-code-muted sm:text-[13px]">
+                  <div className="space-y-0.5 border-l-2 border-primary/25 pl-3.5 text-xs text-code-muted sm:text-[13px]">
                     {item.output.map((line) => (
-                      <div key={line} className="whitespace-pre">
-                        {line}
+                      <div key={line} className="whitespace-pre leading-snug">
+                        {renderOutputLine(line)}
                       </div>
                     ))}
                   </div>
@@ -183,10 +240,13 @@ export function HeroTerminal() {
         {/* Minimal Footer Status */}
         <div className="flex items-center justify-between border-t border-code-border bg-code-header/60 px-4 py-1.5 font-mono text-[11px] text-code-muted">
           <span className="inline-flex items-center gap-1.5">
-            <GitBranch className="h-3 w-3" aria-hidden="true" />
-            {activeSnippet.branch}
+            <GitBranch className="h-3 w-3 text-primary" aria-hidden="true" />
+            <span className="text-code-text/90">{activeSnippet.branch}</span>
           </span>
-          <span>{activeSnippet.summaryText}</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent-green" aria-hidden="true" />
+            <span>{activeSnippet.summaryText}</span>
+          </span>
         </div>
       </div>
     </div>

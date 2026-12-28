@@ -1,17 +1,19 @@
-# 🚀 GitMastery
+# GitMastery
 
-> **Dokumentasi Modern & Panduan Langkah-demi-Langkah Git & GitHub Berbahasa Indonesia.**  
-> Dirancang khusus untuk developer dan pemula yang ingin menguasai *version control* dari nol hingga mahir dengan alur kerja yang bersih, efisien, dan siap kolaborasi tim.
+> **Dokumentasi Modern & Panduan Langkah-demi-Langkah Git & GitHub Berbahasa Indonesia.**
+> Disusun bertahap dari fondasi lokal di laptop hingga kolaborasi tim, GitHub CLI (`gh`), dan otomasi CI/CD, lengkap dengan direktori perintah terpadu.
+
+Demo produksi: [gitmastery-docs.vercel.app](https://gitmastery-docs.vercel.app)
 
 ---
 
-## 🧭 Panduan Cepat: Memulai Belajar untuk Pemula
+## Panduan Cepat: Memulai Belajar untuk Pemula
 
-Jika Anda **baru pertama kali belajar** dan **belum memiliki Git di komputer atau akun GitHub**, ikuti 5 langkah mudah berikut untuk langsung mempraktikkan materi dari website ini:
+Kalau kamu **baru pertama kali belajar** dan belum memasang Git atau punya akun GitHub, ikuti 5 langkah berikut untuk langsung praktik:
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│ 1. Buka Website │ ──► │ 2. Bikin Akun   │ ──► │ 3. Pasang Git   │ ──► │ 4. Set Identitas│
+│ 1. Buka Website │ ──► │ 2. Buat Akun    │ ──► │ 3. Pasang Git   │ ──► │ 4. Set Identitas│
 │    GitMastery   │     │    GitHub       │     │    di Laptop    │     │    di Terminal  │
 └─────────────────┘     └─────────────────┘     └─────────────────┘     └─────────────────┘
                                                                                  │
@@ -22,129 +24,93 @@ Jika Anda **baru pertama kali belajar** dan **belum memiliki Git di komputer ata
                                                                         └─────────────────┘
 ```
 
-### Langkah 1: Akses Website GitMastery
-Website ini telah di-deploy ke web hosting sehingga Anda bisa langsung membuka dan membaca seluruh dokumentasi, roadmap belajar, serta contekan perintah (*cheat sheet*) secara gratis melalui browser di laptop maupun HP.
+### 1. Buka Website GitMastery
+Kamu bisa langsung membaca seluruh materi, roadmap, glosarium, dan direktori perintah lewat browser di laptop maupun HP di [gitmastery-docs.vercel.app](https://gitmastery-docs.vercel.app).
 
-### Langkah 2: Buat Akun GitHub Gratis (Jika Belum Punya)
-GitHub adalah tempat menyimpan repositori kode Anda secara online di cloud.
-1. Buka [github.com](https://github.com).
-2. Klik tombol **Sign Up**.
-3. Masukkan alamat email aktif, buat password yang kuat, dan pilih username.
-4. Lakukan verifikasi captcha dan masukkan kode OTP yang dikirimkan ke email Anda.
-5. Akun GitHub Anda sudah siap digunakan!
+### 2. Buat Akun GitHub Gratis
+GitHub menyimpan repositori kode kamu secara online di cloud.
+1. Buka [github.com](https://github.com) lalu klik **Sign Up**.
+2. Isi email aktif, buat password kuat, dan pilih username.
+3. Selesaikan verifikasi akun dari email kamu.
 
-### Langkah 3: Install Git di Komputer / Laptop
-Git adalah aplikasi pengelola versi yang berjalan di komputer lokal Anda.
-- **Windows**:
-  1. Unduh installer resmi dari [git-scm.com/download/win](https://git-scm.com/download/win).
-  2. Jalankan file installer (`.exe`) dan ikuti petunjuk default hingga selesai.
-  3. Buka aplikasi **Git Bash** atau **Command Prompt (CMD)**.
-- **macOS**:
-  - Buka aplikasi **Terminal** dan jalankan perintah:
-    ```bash
-    xcode-select --install
-    ```
-    *atau jika menggunakan Homebrew:*
-    ```bash
-    brew install git
-    ```
-- **Linux (Ubuntu/Debian)**:
-  - Buka Terminal dan jalankan:
-    ```bash
-    sudo apt update && sudo apt install git -y
-    ```
-- **Verifikasi Instalasi**:
-  Ketik perintah berikut di terminal:
-  ```bash
-  git --version
-  ```
-  *(Jika muncul versi Git, misalnya `git version 2.4x.x`, berarti instalasi berhasil).*
+### 3. Pasang Git di Komputer
+- **Windows:** unduh installer dari [git-scm.com/download/win](https://git-scm.com/download/win), jalankan installer `.exe` dengan opsi bawaan, lalu buka **Git Bash** atau terminal.
+- **macOS:** jalankan `xcode-select --install` atau `brew install git` di Terminal.
+- **Linux (Ubuntu/Debian):** jalankan `sudo apt update && sudo apt install git -y`.
+- **Cek instalasi:** jalankan `git --version` dan pastikan muncul nomor versi Git.
 
-### Langkah 4: Konfigurasi Identitas Git Anda
-Buka terminal (atau Git Bash di Windows), lalu daftarkan nama dan email Anda (gunakan email yang sama dengan akun GitHub):
+### 4. Konfigurasi Identitas Git
+Daftarkan nama, email (sesuai akun GitHub), dan nama branch bawaan sebelum membuat commit pertama:
 ```bash
-git config --global user.name "Nama Lengkap Anda"
-git config --global user.email "email-anda@example.com"
-```
-Periksa apakah konfigurasi sudah tersimpan:
-```bash
+git config --global user.name "Nama Kamu"
+git config --global user.email "email-kamu@example.com"
+git config --global init.defaultBranch main
 git config --list
 ```
 
-### Langkah 5: Mulai Belajar Sesuai Jalur Kurikulum
-Buka website GitMastery dan ikuti urutan belajar yang terstruktur:
-1. Mulai dari menu **[Curriculum / Roadmap](/curriculum)** untuk memahami peta jalan.
-2. Pelajari dasar perintah: `git init` ➔ `git status` ➔ `git add` & `git commit` ➔ `git log`.
-3. Masuk ke percabangan: `git branch` ➔ `git merge`.
-4. Hubungkan ke cloud: `git remote` ➔ `git push` ➔ `git pull` ➔ `git clone`.
-5. Terapkan di **[Tutorial: Project Pertamaku](/tutorials/project-pertamaku)** untuk praktik langsung dari nol sampai membuat *Pull Request* pertama Anda!
+### 5. Ikuti Jalur Belajar Bertahap
+1. Buka **[Roadmap](/curriculum)** untuk melihat peta jalan 4 tahap (19 langkah).
+2. Mulai dari fondasi: `introduction` → `installation` → `configuration` → `init` → `add` → `status` → `commit` → `.gitignore`.
+3. Lanjutkan ke harian & cabang: `log`, `diff`, `restore`, `stash`, `branch`, `merge`, `remote`, `fetch`, dan autentikasi SSH/PAT.
+4. Praktikkan alur lengkap di **[Tutorial: Project Pertamaku](/tutorials/project-pertamaku)** (sudah mencakup langkah cek dan atur identitas Git sebelum `git init`).
 
 ---
 
-## ✨ Fitur Utama GitMastery
+## Fitur & Cakupan Materi
 
-- 📚 **30 Modul Dokumentasi & Praktik**:
-  - **11 Modul Git**: Dari instalasi, konfigurasi, status, commit, log, branch, merge, hingga remote.
-  - **8 Modul GitHub**: Akun, SSH/PAT, repositori remote, push, pull, clone, dan Pull Request.
-  - **1 Capstone Tutorial**: Praktik end-to-end membangun proyek nyata langkah demi langkah.
-  - **5 Panduan Troubleshooting**: Solusi masalah umum pemula (*Merge Conflict, Detached HEAD, Salah Commit, Gagal Clone, Push Ditolak*).
-  - **5 Modul FAQ**: Tanya jawab esensial (*Git vs GitHub, Offline Git, Undo Commit, Main vs Master, Fork vs Branch*).
-  - **Cheat Sheet & Glosarium**: Tabel referensi cepat perintah dan kamus istilah teknis.
-- ⚡ **Pencarian Cepat (Command Palette `⌘K` / `Ctrl+K`)**:
-  - Pencarian *instant in-memory* multi-kategori tanpa jeda jaringan.
-- 🌓 **Dukungan Dark Mode & Light Mode**:
-  - Tema adaptif dengan kontras tinggi standar WCAG AAA yang nyaman di mata siang maupun malam.
-- 📱 **100% Responsif & Aksesibel**:
-  - Navigasi mulus di HP, tablet, dan desktop; dilengkapi *keyboard navigation*, *focus trap*, dan *Skip to Content*.
-- 📋 **Terminal Sandbox Interaktif**:
-  - Blok kode dengan tombol satu-klik salin (*Copy to Clipboard*) dan penyorot sintaksis (*syntax highlighting*) otomatis.
+- **24 Modul Git** (dikelompokkan menjadi 3 tahap di sidebar):
+  - **Git — Fondasi:** `introduction`, `version-control`, `installation`, `configuration`, `init`, `add`, `status`, `commit`, `gitignore`.
+  - **Git — Harian & Cabang:** `log`, `diff`, `restore`, `stash`, `branch`, `merge` (fast-forward, three-way, dan konflik), `remote`, `fetch`.
+  - **Git — Lanjut:** `rebase`, `cherry-pick`, `reset-vs-revert`, `reflog`, `blame-bisect`, `hooks`, `worktree`.
+- **17 Modul GitHub** (3 tahap di sidebar):
+  - **GitHub — Dasar & Sinkron:** `introduction`, `account`, `authentication` (SSH & PAT), `repository`, `remote`, `push`, `pull`, `clone`.
+  - **GitHub — Kolaborasi:** `fork-sync`, `issues-labels`, `pull-request`, `code-review`, `branch-protection`, `tag-releases`, `github-pages`, `github-cli`.
+  - **GitHub — Lanjut:** `github-actions` (CI/CD dasar).
+- **1 Tutorial Proyek Lengkap:** *Project Pertamaku*, langkah demi langkah dari nol sampai tampil di GitHub.
+- **5 Panduan Troubleshooting:** *Merge Conflict, Detached HEAD, Salah Commit, Gagal Clone, Push Ditolak*.
+- **5 Modul FAQ:** tanya jawab seputar Git vs GitHub, kerja offline, undo commit, `main` vs `master`, dan fork vs branch.
+- **Direktori Perintah Terpadu (`/reference/cheat-sheet`):** **138 perintah** (**92 Git + 46 `gh`**) dalam 12 kategori dari satu sumber data, lengkap dengan filter alat/level/kategori, pencarian langsung, tombol salin, tautan ke materi terkait, dan **10 penanda `Hati-hati`** untuk perintah berisiko (`reset --hard`, `push --force`, `clean -fd`, `branch -D`, `gh repo delete`, `gh secret delete`, dll.).
+- **Glosarium (`/reference/glossary`):** **18 istilah** kunci Git & GitHub yang saling tertaut ke materi terkait.
+- **Pencarian Cepat (`Ctrl+K` / `⌘K`):** pencarian in-memory lintas materi, perintah, FAQ, troubleshooting, dan glosarium dengan pencocokan multi-kata ketat serta prioritas nama perintah persis.
+- **Tema 2 Mode (Terang ↔ Gelap):** kunjungan pertama otomatis mengikuti preferensi perangkat; tombol toggle beralih langsung antara mode Terang dan Gelap. Mode terang memakai latar abu-abu lembut (`#f6f8fb`) dan kartu putih bersih agar nyaman dibaca lama.
+- **Responsif & Aksesibel:** lebar kolom artikel nyaman dibaca, `overflow-x: clip`, penanda fokus keyboard, *focus trap* modal, tautan *Skip to Content*, dan navigasi seluler terpadu.
+- **Pratinjau Terminal Interaktif:** contoh alur Git bertab di halaman awal dan blok kode dengan penyorotan sintaksis serta tombol salin satu klik (otomatis membersihkan awalan `$ ` saat disalin).
 
 ---
 
-## 🗺️ Alur Kurikulum Pembelajaran
+## Alur Kurikulum Pembelajaran (4 Tahap, 19 Langkah)
 
-| Tahap | Modul Materi | Fokus Pembelajaran |
+| Tahap | Level | Fokus Pembelajaran |
 |:---:|---|---|
-| **01** | **Pondasi & Setup** | Pengenalan konsep Version Control, instalasi multi-OS, dan konfigurasi identitas global. |
-| **02** | **Operasi Lokal** | Menginisiasi repo (`git init`), memahami 3 area Git (Working, Staging, Repo), commit, dan riwayat (`git log`). |
-| **03** | **Percabangan (Branching)** | Bekerja aman di fitur terpisah (`git branch`, `switch`), menggabungkan kode (`git merge`), dan menangani konflik. |
-| **04** | **Kolaborasi Cloud** | Menghubungkan repo lokal ke GitHub (`git remote`), mengunggah (`push`), mengunduh (`pull`), dan `clone`. |
-| **05** | **Alur Tim & PR** | Membuka *Pull Request*, *Code Review*, diskusi tim, dan penggabungan branch produksi. |
-| **06** | **Studi Kasus Proyek** | Praktik langsung membuat proyek dari terminal lokal hingga live di repositori GitHub. |
-| **07** | **Solusi Masalah (Troubleshooting)** | Menangani *merge conflict*, membatalkan commit yang keliru, dan mengatasi *push rejected*. |
+| **Tahap 1: Fondasi** | Pemula | Pengenalan Git & Version Control, instalasi, konfigurasi identitas, `init`/`add`/`status`/`commit`/`.gitignore`, dan studi kasus *Project Pertamaku*. |
+| **Tahap 2: Harian & Cabang** | Pemula → Menengah | `log` & `diff`, `restore` & `stash`, `branch`, `merge` & konflik, `remote` & `fetch`, serta autentikasi SSH/PAT. |
+| **Tahap 3: Kolaborasi GitHub** | Menengah | Dasar GitHub, fork & sync, Issues & Labels, Pull Request & Code Review, Branch Protection, Tag/Release, GitHub Pages, dan GitHub CLI (`gh`). |
+| **Tahap 4: Lanjut & Otomasi** | Lanjut | `rebase` & `cherry-pick`, `reset` vs `revert` & `reflog`, `blame`/`bisect`/hooks/worktree, dan GitHub Actions. |
 
 ---
 
-## 🛠️ Tech Stack & Arsitektur
+## Tech Stack & Arsitektur
 
-Platform ini dibangun menggunakan teknologi web modern untuk menjamin kecepatan, performa tinggi, dan kemudahan pemeliharaan:
-
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, Server Components & Static Site Generation)
-- **Library UI**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS 3.4](https://tailwindcss.com/) + `@tailwindcss/typography`
-- **Ikon**: [Lucide React](https://lucide.dev/)
-- **Bahasa**: [TypeScript 5](https://www.typescriptlang.org/) (Strict Mode)
-- **Arsitektur Konten**: *Single-Source Data Registry* — seluruh halaman, sidebar, metadata SEO, breadcrumb, dan navigasi tersinkronisasi otomatis dari registry terpusat di `src/content/`.
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router, Server Components & Static Site Generation)
+- **Library UI:** [React 19](https://react.dev/)
+- **Styling:** [Tailwind CSS 3.4](https://tailwindcss.com/) + `@tailwindcss/typography` + token warna CSS `:root` / `.dark` di `src/styles/globals.css`
+- **Ikon:** [Lucide React](https://lucide.dev/)
+- **Bahasa:** [TypeScript 5](https://www.typescriptlang.org/) (Strict Mode)
+- **Testing:** [Vitest](https://vitest.dev/) untuk unit test fungsi inti di `src/lib`
+- **Arsitektur Konten:** *Single-Source Data Registry* — sidebar, breadcrumb, metadata SEO, katalog perintah, dan indeks pencarian tersinkronisasi dari `src/content/` dan `src/config/`.
 
 ---
 
-## 💻 Panduan Menjalankan Proyek Secara Lokal (Untuk Developer)
-
-Bagi pengembang yang ingin menjalankan atau mengembangkan website ini di komputer lokal:
+## Menjalankan Proyek Secara Lokal (Untuk Developer)
 
 ### 1. Prasyarat
-- **Node.js** versi `18.18.0` atau yang lebih baru.
+- **Node.js** versi `18.18.0` atau lebih baru.
 - **npm**, **pnpm**, atau **yarn**.
 
-### 2. Kloning Repositori & Install Dependensi
+### 2. Clone Repositori & Pasang Dependensi
 ```bash
-# Kloning repositori
 git clone https://github.com/0neNopen/gitmastery-docs.git gitmastery-components
-
-# Masuk ke direktori proyek
 cd gitmastery-components
-
-# Pasang semua dependensi
 npm install
 ```
 
@@ -152,84 +118,78 @@ npm install
 ```bash
 npm run dev
 ```
-Buka browser dan akses `http://localhost:3000`. Halaman akan otomatis memuat ulang (*hot-reload*) setiap kali Anda menyunting file.
+Buka `http://localhost:3000`. Halaman akan memuat ulang otomatis setiap kali kamu mengubah berkas.
 
-### 4. Build untuk Produksi
+### 4. Build Produksi
+> **Catatan deployment:** kamu bisa mengatur `NEXT_PUBLIC_SITE_URL` ke domain kustom (tanpa garis miring di akhir). Jika tidak diset, `src/config/site.ts` otomatis memakai fallback variabel lingkungan Vercel (`VERCEL_PROJECT_PRODUCTION_URL` lalu `VERCEL_URL`) untuk metadata canonical, sitemap, dan `robots.txt`.
 
-> **Catatan deployment:** sebelum build produksi, set variabel lingkungan `NEXT_PUBLIC_SITE_URL` ke domain asli situs (tanpa garis miring di akhir), contoh: `NEXT_PUBLIC_SITE_URL=https://gitmastery.example.com`. Nilai ini dipakai oleh `metadataBase`, sitemap, dan `robots.txt`.
 ```bash
-# Melakukan type checking & build statis
 npm run build
-
-# Menjalankan build produksi secara lokal
 npm run start
 ```
 
 ### 5. Pemeriksaan Kualitas (Lint, Test, Type Check)
 ```bash
-# ESLint (aturan next/core-web-vitals, konfigurasi di .eslintrc.json)
 npm run lint
-
-# Unit test untuk fungsi-fungsi inti di src/lib (Vitest)
 npm test
-
-# Type checking TypeScript strict
 npx tsc --noEmit
 ```
-
-Kelimanya juga dijalankan otomatis oleh CI (`.github/workflows/ci.yml`) pada setiap push dan pull request.
+Ketiganya dijalankan otomatis oleh CI (`.github/workflows/ci.yml`) pada setiap push dan pull request.
 
 ---
 
-## 📁 Struktur Direktori Proyek
+## Struktur Direktori Proyek
 
 ```
 gitmastery-components/
-├── public/                     # Aset statis & favicon SVG
-│   ├── favicon.svg
-│   └── icon.svg
+├── public/                         # Aset statis & favicon SVG
 ├── src/
-│   ├── app/                    # Next.js App Router (Halaman & Rute Dinamis)
-│   │   ├── docs/[category]/[slug]/ # Dynamic route untuk seluruh materi Git & GitHub
-│   │   ├── tutorials/[slug]/       # Dynamic route tutorial proyek
-│   │   ├── troubleshooting/[slug]/ # Dynamic route panduan perbaikan masalah
-│   │   ├── reference/faq/[slug]/   # Dynamic route FAQ
-│   │   ├── reference/cheat-sheet/  # Halaman tabel contekan perintah
-│   │   ├── reference/glossary/     # Halaman kamus istilah
-│   │   ├── curriculum/             # Halaman roadmap visual
-│   │   ├── layout.tsx              # Root layout & tema
-│   │   ├── page.tsx                # Homepage
-│   │   ├── sitemap.ts              # Generator sitemap dinamis
+│   ├── app/                        # Next.js App Router (Halaman & Rute Dinamis)
+│   │   ├── docs/[category]/[slug]/ # Materi Git (24) & GitHub (17)
+│   │   ├── tutorials/[slug]/       # Tutorial proyek (1)
+│   │   ├── troubleshooting/[slug]/ # Panduan perbaikan masalah (5)
+│   │   ├── reference/faq/[slug]/   # Tanya jawab FAQ (5)
+│   │   ├── reference/cheat-sheet/  # Direktori Perintah Terpadu (138 perintah)
+│   │   ├── reference/glossary/     # Glosarium (18 istilah)
+│   │   ├── curriculum/             # Roadmap belajar (4 tahap / 19 langkah)
+│   │   ├── about/ privacy/ terms/  # Halaman informasi & kebijakan
+│   │   ├── layout.tsx              # Root layout, font & tema
+│   │   ├── page.tsx                # Halaman awal (Hero & CategoryGrid)
+│   │   ├── sitemap.ts              # Generator sitemap
 │   │   └── robots.ts               # Generator robots.txt
-│   ├── components/             # Komponen UI Reusable
-│   │   ├── docs/                   # SearchBar, Breadcrumb, TableOfContents, CodeBlock
-│   │   ├── home/                   # HeroSection, CategoryGrid, HeroTerminal
+│   ├── components/
+│   │   ├── docs/                   # SearchBar, Breadcrumb, TOC, CodeBlock, Callout
+│   │   ├── home/                   # HeroSection, GridBackground, HeroTerminal, CategoryGrid/Card
 │   │   ├── layouts/                # Navbar, Footer, Sidebar, MobileNav, SkipToContent
-│   │   ├── lesson/                 # LessonTemplate, WorkflowDiagram, ExerciseBlock
+│   │   ├── lesson/                 # LessonTemplate, DiagramFigure, ExerciseBlock
+│   │   ├── reference/              # CommandDirectory (filter alat/level/kategori)
 │   │   ├── roadmap/                # RoadmapTimeline, RoadmapStepCard
-│   │   ├── shared/                 # Logo SVG, ThemeToggle
+│   │   ├── shared/                 # Logo SVG, ThemeToggle (Terang/Gelap)
 │   │   └── ui/                     # Button, Card, Table
-│   ├── config/                 # Konfigurasi situs & struktur navigasi
-│   │   ├── docs-structure.ts       # Urutan materi kurikulum
+│   ├── config/
+│   │   ├── docs-structure.ts       # Pengelompokan sidebar & urutan materi
+│   │   ├── homepage.ts             # Data kartu kategori beranda
 │   │   ├── navigation.ts           # Link navbar & footer
-│   │   ├── roadmap.ts              # Step roadmap pembelajaran
-│   │   └── site.ts                 # Metadata nama & URL situs
-│   ├── content/                # Konten materi edukasi (Source of Truth)
-│   │   ├── docs/git/               # 11 Modul materi Git
-│   │   ├── docs/github/            # 8 Modul materi GitHub
-│   │   ├── tutorials/              # Tutorial langkah demi langkah
-│   │   ├── troubleshooting/        # 5 Panduan penanganan error
-│   │   ├── reference/faq/          # 5 Modul tanya jawab
-│   │   ├── reference/cheat-sheet.ts# Data cheat sheet perintah
-│   │   ├── reference/glossary.ts   # Data glosarium istilah
-│   │   └── search/                 # Index pencarian multi-kategori
-│   ├── hooks/                  # Custom React Hooks (Theme, FocusTrap, Keyboard)
-│   ├── lib/                    # Helper SEO, pencarian, dan navigasi docs
-│   ├── styles/                 # Tailwind CSS & desain token (globals.css)
-│   └── types/                  # Deklarasi tipe TypeScript
-├── docs/                         # Panduan developer: arsitektur & cara menambah materi
-│   ├── ARCHITECTURE.md
-│   └── ADD_A_LESSON.md
+│   │   ├── roadmap.ts              # 19 langkah roadmap dalam 4 tahap
+│   │   └── site.ts                 # Nama situs, URL produksi & fallback Vercel
+│   ├── content/
+│   │   ├── docs/git/               # 24 modul Git
+│   │   ├── docs/github/            # 17 modul GitHub
+│   │   ├── tutorials/              # 1 tutorial proyek
+│   │   ├── troubleshooting/        # 5 panduan troubleshooting
+│   │   ├── reference/faq/          # 5 FAQ
+│   │   ├── reference/commands-catalog.ts  # Sumber tunggal 138 perintah (92 Git + 46 gh)
+│   │   ├── reference/cheat-sheet.ts       # Helper ekspor & kompatibilitas referensi
+│   │   ├── reference/glossary.ts          # 18 istilah glosarium
+│   │   └── search/                        # Indeks pencarian multi-kategori
+│   ├── hooks/                      # Custom React Hooks (Theme, FocusTrap, Copy)
+│   ├── lib/                        # Helper SEO, pencarian ketat, dan navigasi docs
+│   ├── styles/                     # Token warna & tipografi global (globals.css)
+│   └── types/                      # Tipe TypeScript
+├── docs/
+│   ├── ARCHITECTURE.md             # Arsitektur situs
+│   └── ADD_A_LESSON.md             # Panduan menambah materi baru
+├── .github/workflows/ci.yml        # CI lint, test, type check & build
 ├── package.json
 ├── tailwind.config.ts
 └── tsconfig.json
@@ -237,17 +197,13 @@ gitmastery-components/
 
 ---
 
-## 🤝 Berkontribusi
+## Berkontribusi
 
-Kontribusi berupa perbaikan materi, penambahan tips, atau penyempurnaan kode selalu terbuka!
+- **Menambah modul materi baru?** Ikuti panduan di [docs/ADD_A_LESSON.md](docs/ADD_A_LESSON.md).
+- **Memahami arsitektur proyek?** Baca [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-- 📘 **Menambah modul materi baru?** Ikuti panduan langkah demi langkah di [docs/ADD_A_LESSON.md](docs/ADD_A_LESSON.md).
-- 🏗️ **Ingin memahami cara kerja situs?** Baca [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-Alur kontribusinya:
-1. Lakukan **Fork** pada repositori ini.
-2. Buat branch fitur baru (`git checkout -b fitur/materi-baru`).
-3. Lakukan commit perubahan Anda (`git commit -m 'feat: tambah penjelasan tips remote'`).
-4. Push ke branch Anda (`git push origin fitur/materi-baru`).
-5. Buat **Pull Request** baru di repositori utama.
-
+Alur singkat:
+1. Fork repositori ini.
+2. Buat branch fitur baru (`git switch -c fitur/materi-baru`).
+3. Commit perubahan kamu (`git commit -m "feat: tambah penjelasan tips remote"`).
+4. Push ke branch kamu lalu buka **Pull Request**.
